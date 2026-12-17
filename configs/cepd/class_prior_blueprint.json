@@ -1,0 +1,179 @@
+{
+  "schema": "cepd-class-contract-blueprint-v1",
+  "version": "2026-10-25-prior-seed-v1",
+  "source_policy": {
+    "status": "researcher_seed_for_exploratory_pilot",
+    "uses_confirmation_oracles": false,
+    "uses_train_task_ids": false,
+    "notes": "Semantic hypotheses are not execution evidence. Replay is required before consumer exposure."
+  },
+  "sources": [
+    {
+      "kind": "public_reference",
+      "locator": "https://docs.djangoproject.com/en/2.2/ref/models/querysets/",
+      "scope": "query construction and compilation"
+    },
+    {
+      "kind": "public_reference",
+      "locator": "https://docs.djangoproject.com/en/2.2/ref/models/conditional-expressions/",
+      "scope": "conditional expressions and aggregates"
+    },
+    {
+      "kind": "public_reference",
+      "locator": "https://docs.sympy.org/latest/modules/printing.html",
+      "scope": "printer dispatch and settings"
+    },
+    {
+      "kind": "public_reference",
+      "locator": "https://docs.sympy.org/latest/modules/core.html",
+      "scope": "expression tree semantics"
+    }
+  ],
+  "capabilities": {
+    "django_orm": {
+      "semantic_contract": "Diagnose bounded structural behavior of ORM expressions and compiled queries without exact SQL or correctness verdicts.",
+      "nodes": [
+        {
+          "node_id": "orm.query_compilation",
+          "uncertainty": "Query shape across filters, joins, annotations and grouping.",
+          "input_partitions": [
+            "simple_filter",
+            "relation_join",
+            "annotation",
+            "grouping_ordering"
+          ],
+          "candidate_apis": [
+            "QuerySet",
+            "Q",
+            "F",
+            "Value",
+            "Expression"
+          ],
+          "falsifier": "Requires a ticket-specific literal."
+        },
+        {
+          "node_id": "orm.conditional_expression",
+          "uncertainty": "Nested boolean and conditional expressions with aggregation and null branches.",
+          "input_partitions": [
+            "nested_boolean",
+            "case_when",
+            "conditional_aggregate",
+            "null_branch"
+          ],
+          "candidate_apis": [
+            "Case",
+            "When",
+            "Q",
+            "Count",
+            "Sum"
+          ],
+          "falsifier": "Observation exposes expected answer."
+        },
+        {
+          "node_id": "orm.qualification_constraints",
+          "uncertainty": "Qualification and connector behavior in constraints.",
+          "input_partitions": [
+            "and_or_connector",
+            "constraint_expression",
+            "qualified_column"
+          ],
+          "candidate_apis": [
+            "Query",
+            "Q",
+            "CheckConstraint",
+            "WhereNode"
+          ],
+          "falsifier": "Only raw SQL distinguishes hypotheses."
+        },
+        {
+          "node_id": "orm.unsupported_environment",
+          "uncertainty": "Unsupported or backend-sensitive combinations.",
+          "input_partitions": [
+            "backend_sensitive",
+            "invalid_combination",
+            "empty_relation"
+          ],
+          "candidate_apis": [
+            "connection",
+            "compiler",
+            "QuerySet"
+          ],
+          "falsifier": "Environment failure is treated as support."
+        }
+      ]
+    },
+    "sympy_printer": {
+      "semantic_contract": "Diagnose bounded structural behavior of expression-to-representation dispatch without exact rendered strings.",
+      "nodes": [
+        {
+          "node_id": "printer.dispatch",
+          "uncertainty": "Dispatch paths for core, function, relation and custom expression families.",
+          "input_partitions": [
+            "symbol",
+            "number",
+            "function",
+            "relation",
+            "custom_node"
+          ],
+          "candidate_apis": [
+            "Basic",
+            "Symbol",
+            "Function",
+            "Relational",
+            "Printer"
+          ],
+          "falsifier": "Emits or checks a rendered string."
+        },
+        {
+          "node_id": "printer.precedence",
+          "uncertainty": "Nested Add, Mul, Pow and function grouping.",
+          "input_partitions": [
+            "nested_add",
+            "nested_mul",
+            "power",
+            "function_argument"
+          ],
+          "candidate_apis": [
+            "Add",
+            "Mul",
+            "Pow",
+            "Function"
+          ],
+          "falsifier": "Only exact text matching distinguishes hypotheses."
+        },
+        {
+          "node_id": "printer.containers",
+          "uncertainty": "Traversal of matrices, indexed expressions, tuples and nested containers.",
+          "input_partitions": [
+            "matrix",
+            "indexed",
+            "tuple",
+            "nested_container"
+          ],
+          "candidate_apis": [
+            "Matrix",
+            "Indexed",
+            "Tuple"
+          ],
+          "falsifier": "Relies on one exact representation."
+        },
+        {
+          "node_id": "printer.settings_fallback",
+          "uncertainty": "Settings and unsupported nodes alter dispatch or fallback.",
+          "input_partitions": [
+            "default_settings",
+            "alternate_settings",
+            "unsupported_node"
+          ],
+          "candidate_apis": [
+            "Printer",
+            "Basic",
+            "S",
+            "sympify"
+          ],
+          "falsifier": "Reports raw representation or verdict."
+        }
+      ]
+    }
+  }
+}

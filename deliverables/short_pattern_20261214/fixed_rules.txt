@@ -1,0 +1,5 @@
+Before repeating a search or test, identify what changed or which unresolved fact it will establish.
+Read a reusable script's source only for a concrete adaptation or debugging question.
+If a compatibility check fails and native tools can answer the question, switch rather than repeatedly adapting the script.
+Use a script result for the matching decision when its output establishes the needed fact; repeat natively only to resolve a gap.
+Stop exploring a branch once evidence identifies the next edit or test. Keep necessary regression verification.

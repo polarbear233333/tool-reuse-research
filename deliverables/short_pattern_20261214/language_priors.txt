@@ -1,0 +1,8 @@
+Repository discovery: locate the relevant package and its test entry point; stop once both are known.
+Symbols and calls: resolve the target definition and follow relevant callers and callees; inspect dynamic dispatch only for an unresolved edge.
+Failing tests: isolate the first relevant failure and the invariant it violates before editing.
+Environment: distinguish interpreter, dependency and configuration failures from the behavior under test.
+Configuration: resolve the effective value and its precedence at the consumer.
+Contracts: trace actual inputs and outputs and the boundary case that violates the contract.
+Impact: check direct callers and shared contracts; expand only when they expose another affected path.
+Regression: verify the changed behavior and a relevant unchanged case with the repository's test entry point.

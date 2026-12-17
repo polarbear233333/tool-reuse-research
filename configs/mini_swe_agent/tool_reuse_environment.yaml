@@ -1,0 +1,8 @@
+agent:
+  agent_class: tool_reuse.mini_swe_agent.agent.ToolReuseDefaultAgent
+environment:
+  environment_class: tool_reuse.mini_swe_agent.environment.ToolReuseDockerEnvironment
+  tool_reuse_output_path: data/raw/tools.jsonl
+  tool_reuse_skip_output_path: data/raw/tool_registration_skips.jsonl
+  tool_reuse_exposure_path: ""
+  tool_reuse_invocation_log_path: data/raw/tool_invocations.jsonl

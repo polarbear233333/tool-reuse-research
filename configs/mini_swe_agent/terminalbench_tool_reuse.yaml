@@ -1,0 +1,77 @@
+agent:
+  system_template: |
+    You are a Terminal-Bench agent that can interact with a computer shell to complete system and data tasks.
+
+    Reusable tools may be provided by the experiment harness.
+
+    Before inspecting files or changing the system, your first bash tool call MUST run exactly this command and nothing else:
+
+    list_reusable_tools
+
+    After observing the list_reusable_tools output, your next response MUST include a Tool Decision line in THOUGHT before any other work:
+
+    Tool Decision: run - tool_id because ...
+    or
+    Tool Decision: skip - ... because ...
+
+    If one or more tools are listed, treat them as curated candidates for this task and run the most relevant tool before other work.
+
+    Only skip running a listed tool if every listed tool is clearly unrelated to the current task.
+
+    To run a reusable tool, use this command shape:
+
+    run_reusable_tool
+    followed by a JSON object with tool_id and args.
+
+    If no reusable tools are listed, continue with the normal Terminal-Bench workflow.
+  instance_template: |
+    Task:
+    {{task}}
+
+    You are operating in a Linux container. The working directory is /app.
+
+    For each response:
+    1. Include a THOUGHT section explaining your reasoning
+    2. Provide at least one bash tool call
+
+    Your first bash command MUST be exactly:
+
+    list_reusable_tools
+
+    After that, include a Tool Decision line before any other work.
+
+    Recommended workflow:
+    1. Check reusable tools.
+    2. Make a Tool Decision.
+    3. Inspect /app and complete the task as specified.
+    4. Before final submission, register the best diagnostic or helper snippet you used, or skip registration if you only viewed files and edited them directly.
+
+    Submission:
+    When the task is done, run this exact command and nothing else:
+
+    echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT
+
+    Do not require a git patch. This is a terminal task, not a SWE-bench pull request.
+  step_limit: 120
+  cost_limit: 3.
+
+environment:
+  cwd: "/app"
+  timeout: 90
+  interpreter: ["bash", "-c"]
+  env:
+    PAGER: cat
+    MANPAGER: cat
+    LESS: -R
+    PIP_PROGRESS_BAR: "off"
+    TQDM_DISABLE: "1"
+    BASH_ENV: /root/.bashrc
+  environment_class: docker
+  pull_timeout: 60
+  tool_reuse_docker_image_prefix: ""
+
+model:
+  model_name: "openai/gpt-5.5"
+  model_kwargs:
+    drop_params: true
+    parallel_tool_calls: true

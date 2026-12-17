@@ -1,0 +1,25 @@
+[project]
+name = "tool-reuse"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.13.4",
+    "typer>=0.27.1",
+]
+
+[project.scripts]
+tool-reuse = "tool_reuse.cli:app"
+tool-reuse-model-proxy = "tool_reuse.model_proxy:main"
+tool-reuse-swebench-single = "tool_reuse.mini_swe_agent.swebench_single:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
