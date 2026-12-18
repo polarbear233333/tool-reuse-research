@@ -1,0 +1,6 @@
+726c5461e2ef52d83cf1ea2107870a8bb3328d57 135 OK S3-base-online-v1 B
+lock c82e34c9e914beae89eaad132ba73db1e9ad929463c9274623b0bb9aa7f66a5c
+('B09-01', 1, 43, {'A': (True, 856), 'B': (True, 214), 'C': (False, 215), 'D': (True, 766)})
+('B09-02', 1, 11, {'A': (True, 441), 'B': (True, 214), 'C': (False, 215), 'D': (True, 981)})
+('B09-04', 1, 4, {'A': (True, 699), 'B': (True, 1489), 'C': (False, 618), 'D': (True, 838)})
+('B09-06', 1, 2, {'A': (True, 292), 'B': (True, 292), 'C': (True, 460), 'D': (True, 462)})
