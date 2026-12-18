@@ -1,8 +1,8 @@
 {
   "approved": false,
   "reviewer": "",
-  "lock": "",
-  "provider_sha": "",
+  "lock": "c82e34c9e914beae89eaad132ba73db1e9ad929463c9274623b0bb9aa7f66a5c",
+  "provider_sha": "32ac55b7d53ff5bafc972fb46813025500857f28776f2918fa59524bd129c7a8",
   "no_leak": false,
   "network": false,
   "provider_audit": false,
@@ -11,28 +11,59 @@
   "resources": false,
   "cost": {
     "B09-01": {
+      "work_ids": {
+        "prepare_s": "input-01",
+        "adapt_s": "module",
+        "review_s": "accept-01"
+      },
       "prepare_s": null,
       "adapt_s": null,
       "review_s": null,
-      "notes": ""
+      "auto_build_s": 0.00036853901110589504,
+      "D_sha_prefix": "b18bb1ceb063",
+      "notes": "serial module labels, detailed results; retrospective time unknown; no recorded labor intervals"
     },
     "B09-02": {
+      "work_ids": {
+        "prepare_s": "input-02",
+        "adapt_s": "module",
+        "review_s": "accept-02"
+      },
       "prepare_s": null,
       "adapt_s": null,
       "review_s": null,
-      "notes": ""
+      "auto_build_s": 0.00041159207466989756,
+      "D_sha_prefix": "b18bb1ceb063",
+      "notes": "reuse same module adapter; independently verify skips; retrospective time unknown; no recorded labor intervals"
     },
     "B09-04": {
+      "work_ids": {
+        "prepare_s": "input-04",
+        "adapt_s": "discovery",
+        "review_s": "accept-04"
+      },
       "prepare_s": null,
       "adapt_s": null,
       "review_s": null,
-      "notes": ""
+      "auto_build_s": 0.00047539896331727505,
+      "D_sha_prefix": "c230fc6afdf6",
+      "notes": "AST direct methods, substring, unique labels and serial run; retrospective time unknown; no recorded labor intervals"
     },
     "B09-06": {
+      "work_ids": {
+        "prepare_s": "input-06",
+        "adapt_s": "projection",
+        "review_s": "accept-06"
+      },
       "prepare_s": null,
       "adapt_s": null,
       "review_s": null,
-      "notes": ""
+      "auto_build_s": 0.00040118396282196045,
+      "D_sha_prefix": "41a75dff0e3b",
+      "notes": "project enum facts, related prior 12125; retrospective time unknown; no recorded labor intervals"
     }
-  }
+  },
+  "unknown_no_amortization": true,
+  "endpoint": "",
+  "endpoint_evidence": ""
 }

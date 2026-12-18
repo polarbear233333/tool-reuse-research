@@ -1,0 +1,80 @@
+{
+  "approved": false,
+  "reviewer": "",
+  "lock": "c82e34c9e914beae89eaad132ba73db1e9ad929463c9274623b0bb9aa7f66a5c",
+  "provider_sha": "32ac55b7d53ff5bafc972fb46813025500857f28776f2918fa59524bd129c7a8",
+  "no_leak": false,
+  "network": false,
+  "provider_audit": false,
+  "blind_rubric": false,
+  "tools": false,
+  "resources": false,
+  "cost": {
+    "B09-01": {
+      "work_ids": {
+        "prepare_s": "input-01",
+        "adapt_s": "module",
+        "review_s": "accept-01"
+      },
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "auto_build_s": 0.00036853901110589504,
+      "D_sha_prefix": "b18bb1ceb063",
+      "notes": "serial module labels, detailed results; retrospective time unknown; no recorded labor intervals"
+    },
+    "B09-02": {
+      "work_ids": {
+        "prepare_s": "input-02",
+        "adapt_s": "module",
+        "review_s": "accept-02"
+      },
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "auto_build_s": 0.00041159207466989756,
+      "D_sha_prefix": "b18bb1ceb063",
+      "notes": "reuse same module adapter; independently verify skips; retrospective time unknown; no recorded labor intervals"
+    },
+    "B09-04": {
+      "work_ids": {
+        "prepare_s": "input-04",
+        "adapt_s": "discovery",
+        "review_s": "accept-04"
+      },
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "auto_build_s": 0.00047539896331727505,
+      "D_sha_prefix": "c230fc6afdf6",
+      "notes": "AST direct methods, substring, unique labels and serial run; retrospective time unknown; no recorded labor intervals"
+    },
+    "B09-06": {
+      "work_ids": {
+        "prepare_s": "input-06",
+        "adapt_s": "projection",
+        "review_s": "accept-06"
+      },
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "auto_build_s": 0.00040118396282196045,
+      "D_sha_prefix": "41a75dff0e3b",
+      "notes": "project enum facts, related prior 12125; retrospective time unknown; no recorded labor intervals"
+    }
+  },
+  "unknown_no_amortization": true,
+  "endpoint": "https://api.deepseek.com",
+  "endpoint_evidence": "GET models + balance 200; offline transport only; see 08_oracle_release_gate.md",
+  "pins": {
+    "dispatch4.py": "97ba0656f7e5a1bc4286f7149771ad6e32106c3a6b091c6096628ead97d703d6",
+    "attempt_ledger.py": "a5ca4120e5fb4c372ec00078c51d720ff50426e644d28d5d3a9fd6c9338e25c2",
+    "cost_record.json": "2d5707c5ebd8b1d0fde05af400be76fce92f82bf130499d768bc1de82727a9ed",
+    "audit4.py": "52d720b53c6f5e9ad654b641ca07a327d67b65db5c1a381686ac1c170a6e36fd",
+    "ledger4.py": "d41f79b86fe55b5bd38b8de38efa622272e64d1fbf7078b9ff7b18136a483fc8",
+    "stages4.py": "f9e152195acc04a0a1dd654ce2ba4a135663bf3ab159e0041ab51e0d6640deeb",
+    "provider4.py": "32ac55b7d53ff5bafc972fb46813025500857f28776f2918fa59524bd129c7a8",
+    "pilot4.py": "21b82833a4aa40c289d06db1a0fe3e168ed37e81d1e70c485c5d712cfb901676",
+    "oracle.py": "2ef1c401b0aa16b592fb8438d3526cd22e47806af4604449b3568e11d2b5b10d"
+  }
+}
