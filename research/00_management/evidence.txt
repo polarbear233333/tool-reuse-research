@@ -1,0 +1,27 @@
+tracking60 60 3a32e484d79f8aca922332cc1854404f08cfaa861f9fadf4c18a2f2fb4afe027
+final80 80 58bc85ec02159d07db36c3eab9893b6c4c173c7c2507c3c395db84463e3562c5
+dev 08 20 0b519e5f5dd1366112299f76692d740b2bf2355e88cfc1f1a7a5b017cb36419f
+dev 09 20 eb928721394142acee64356d0c9bc57c79657805b15f1446f50e0ad1de034fcc
+tracking60 overlap [('final80', 0), ('08', 0), ('09', 0)]
+final80 overlap [('tracking60', 0), ('08', 0), ('09', 0)]
+08 overlap [('tracking60', 0), ('final80', 0), ('09', 0)]
+09 overlap [('tracking60', 0), ('final80', 0), ('08', 0)]
+lib 08 7aac6dfc6c37cb474b03edbeff7b0c7ffca0266cc8a434600fb830f677486cfc 236 85 bad 0 source overlap [('tracking60', 0), ('final80', 0), ('08', 11), ('09', 0)]
+lib 09 35fd5ba5d6dc08f6318dc649cbb4bbd753c049dbb4736308948729d59fec70bf 269 97 bad 0 source overlap [('tracking60', 0), ('final80', 0), ('08', 11), ('09', 11)]
+images tracking60 60
+images final80 80
+images 08 20
+images 09 20
+BASE1original_with_patterns 45 1089328.75 30.58 145.72 wins 8 exec 21
+sphinx-doc__sphinx-10323 Counter({'django_trim': 5})
+BASE1original_without_patterns 45 1238943.42 34.32 169.65 wins 7 exec 15
+BASE2original_with_patterns 46 1183536.28 31.82 150.01 wins 8 exec 25
+BASE2original_without_patterns 46 1351158.68 35.57 165.93 wins 9 exec 27
+GUIDED1original_with_patterns 47 1204313.27 34.07 177.2 wins 11 exec 22
+sphinx-doc__sphinx-10323 Counter({'django_trim': 2})
+GUIDED1original_without_patterns 45 1282139.48 33.75 197.09 wins 8 exec 18
+GUIDED2original_with_patterns 48 1061336.12 30.43 142.78 wins 11 exec 30
+pylint-dev__pylint-7277 Counter({'django_test_runner__b01_django_test_run': 5})
+scikit-learn__scikit-learn-25102 Counter({'xarray_stacking_workflow__b02_pydata_xarray-7393_xarray_stack_dtype_preservation_probe': 4})
+GUIDED2original_without_patterns 45 1328209.47 35.65 184.21 wins 8 exec 21
+SHARED0none 47 696189.85 24.47 112.0 wins 0 exec 0
