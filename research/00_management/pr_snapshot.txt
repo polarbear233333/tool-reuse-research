@@ -1,0 +1,20 @@
+PR unique transitions Counter({(True, True): 291, (True, False): 216, (False, False): 4})
+original, effective reruns, all reruns [511, 515977286, 17105, 93383.71] [511, 746852044, 18954, 102998.26] [530, 764011747, 19510, 104926.11]
+F00-03 [('F00', 187), ('F01', 187), ('F02', 188), ('F03', 185)]
+cells 230 pending 0
+M3_base 6 original_without_patterns 57 56 2 ['2026-11-29T22:20:06.973270+00:00', '2026-11-29T22:53:37.786158+00:00']
+script_reuse_restart_20261118/library/variants/iteration_b06_v1/original/manifest.json 83 0 1 ('openai/deepseek-flash', (('drop_params', True), ('parallel_tool_calls', True), ('temperature', 0), ('timeout', 120)), 0, 0.0, 0, "['--rm']", 60, 'operation_demand_v3', '703f1f6012e6097003fe0fbcc41abcb1c60abb5b715314bd3a18aa1ca0b8942b', '40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26', '4f16027711831e774c368e15ce240d1d7a5c323c941380eae35e99a21276b142', '726c5461e2ef52d83cf1ea2107870a8bb3328d57')
+root freeze 6361652b40c3ad8dbb6f5553b02d42ed209791192e08d7636609077338c6ae90 runtime 40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26
+old, corrected, extra attempts [60, 50165676, 1865, 8496.0] [60, 48864706, 1816, 7992.76] [2, 3099949, 73, 423.79]
+M3_base 7 merged_with_patterns 57 55 4 ['2026-11-30T01:38:24.650917+00:00', '2026-11-30T02:11:35.148162+00:00']
+script_reuse_restart_20261118/library/variants/iteration_b07_v1/merged/manifest.json 66 70 1 ('openai/deepseek-flash', (('drop_params', True), ('parallel_tool_calls', True), ('temperature', 0), ('timeout', 120)), 0, 0.0, 0, "['--rm']", 60, 'operation_demand_v3', '48c555901020fefceb34e799c636b950e48e8f385e7de8e0a442649b3a9a3786', '40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26', 'c8f92b903c96cc1eba3d7654e8d159db9116fe26dae49a57cf9199391ce5fd83', '726c5461e2ef52d83cf1ea2107870a8bb3328d57')
+root freeze 6361652b40c3ad8dbb6f5553b02d42ed209791192e08d7636609077338c6ae90 runtime 40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26
+old, corrected, extra attempts [60, 48070489, 1690, 8171.81] [60, 50487505, 1712, 8255.49] [4, 7867035, 193, 1192.71]
+M3_base 9 fine_split_with_patterns 57 56 3 ['2026-11-30T08:52:34.556853+00:00', '2026-11-30T09:56:16.572936+00:00']
+script_reuse_restart_20261118/library/variants/iteration_b09_v1/fine_split/manifest.json 139 97 1 ('openai/deepseek-flash', (('drop_params', True), ('parallel_tool_calls', True), ('temperature', 0), ('timeout', 120)), 0, 0.0, 0, "['--rm']", 60, 'operation_demand_v3', '7f91a94ce0421bffbc503fe2905bdd172af8291132a1a691e2653525efdc4d3b', '40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26', 'c8f92b903c96cc1eba3d7654e8d159db9116fe26dae49a57cf9199391ce5fd83', '726c5461e2ef52d83cf1ea2107870a8bb3328d57')
+root freeze 6361652b40c3ad8dbb6f5553b02d42ed209791192e08d7636609077338c6ae90 runtime 40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26
+old, corrected, extra attempts [60, 50535348, 1763, 8209.19] [60, 50027326, 1748, 7437.95] [3, 6080968, 143, 701.66]
+M3_guided 2 merged_with_patterns 57 56 6 ['2026-11-27T14:39:03.366607+00:00', '2026-11-27T15:09:55.001239+00:00']
+script_reuse_v2_20261111/library/variants/iteration_b02_v1/merged/manifest.json 14 19 1 ('openai/deepseek-flash', (('drop_params', True), ('parallel_tool_calls', True), ('temperature', 0), ('timeout', 120)), 0, 0.0, 0, "['--rm']", 60, 'operation_demand_v3', 'fba2f19b1ab85ba3a160951f1264bf832fe76e563060d8768ca1189eadb2d83b', '40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26', 'c8f92b903c96cc1eba3d7654e8d159db9116fe26dae49a57cf9199391ce5fd83', '726c5461e2ef52d83cf1ea2107870a8bb3328d57')
+root freeze 6dda9840edae4478d7f473875eae089366d436e929747f7e8f2a2427cba3444a runtime 40f56706cc7411902c10667bbd0e83d98066b79337b5c8ac2977d1601b5d0d26
+old, corrected, extra attempts [60, 37269699, 1566, 6144.09] [60, 42013622, 1632, 6486.17] [6, 9482689, 251, 1154.72]

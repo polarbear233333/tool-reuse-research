@@ -1,0 +1,21 @@
+files 657 hits []
+status Counter({'retired': 122, 'executable': 114})
+django_test_runner__b01_django_test_run ['django__django-11603', 'django__django-13741', 'django__django-15280', 'django__django-16145', 'django__django-16333', 'django__django-16901'] ['b01_django_test_run', 'b02_django_django-11603_django_test_run_py36', 'b03_django_django-16901_django_test_run_single', 'b05_django_django-13741_django_test_runner_single_method', 'b05_django_django-16333_django_test_runner_single_test', 'b08_django_django-15280_django_prefetch_deferred_extra_query_probe'] 515c24e27d501e76346b72496b4ac8c2baea9413c9c78b988b404fb8f3291dde
+django_test_runner__b01_django_test_discover ['django__django-16145'] ['b01_django_test_discover'] c5320c54683a4f3ef78220b20ff0b2521a516dd7c0d8db55368afc204de8ec41
+B1 sphinx-doc__sphinx-10323 package [('c10799ff2d', 'reuse_assets/django_trim_impl.py'), ('c10799ff2d', 'reuse_assets/django_trim_impl.py'), ('c10799ff2d', 'reuse_assets/django_trim_impl.py'), ('c10799ff2d', 'reuse_assets/django_trim_impl.py')]
+G1 sphinx-doc__sphinx-10323 package [('a4e6cb92f8', 'reuse_assets/django_trim_impl.py'), ('a4e6cb92f8', 'reuse_assets/django_trim_impl.py')]
+G2 pylint-dev__pylint-7277 package [('3f7b4a1526', 'reuse_assets/django_test_runner.py'), ('3f7b4a1526', 'reuse_assets/django_test_runner.py'), ('3f7b4a1526', 'reuse_assets/django_test_runner.py'), ('3f7b4a1526', 'reuse_assets/django_test_runner.py'), ('3f7b4a1526', 'reuse_assets/django_test_runner.py')]
+G2 scikit-learn__scikit-learn-25102 package [('6247a0b9c3', 'reuse_assets/xarray_stacking_workflow.py'), ('7fa5b6783b', 'reuse_assets/xarray_stacking_workflow.py'), ('4578c9d677', 'reuse_assets/xarray_stacking_workflow.py'), ('4578c9d677', 'reuse_assets/xarray_stacking_workflow.py')]
+34 20
+2 -316 34 0
+3 -12739670 34 0
+4 -1165.82 28 6
+5 -9302725 34 0
+6 -3436944 24 10
+7 28 8 15
+8 75 0 34
+9 0 0 0
+10 0 0 0
+11 0 0 0
+12 23 0 23
+[('astropy__astropy-7671', 3), ('pylint-dev__pylint-7277', 3), ('django__django-12304', 2), ('matplotlib__matplotlib-20826', 2), ('sphinx-doc__sphinx-8035', 2)]
