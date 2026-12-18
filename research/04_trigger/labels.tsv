@@ -1,0 +1,42 @@
+1|U|表单错误消息|仅见文件，类和方法都未确认|discover 未覆盖→grep 类和方法→改跑 FormsErrorMessagesTestCase 的 charfield、subclassing_errorlist|1轮枚举；无同名终点|猜名无精确证据，词交集未必含真实目标
+2|S|HTML URL 转换|3、4轮有方法，无所属类|grep 类→TestUtilsHtml|1|替换一次类名查询
+3|S|URL 末尾多标点|27轮有方法，错归 UrlizeTests|grep→FunctionTests|1|按方法定位所属类
+4|S|OuterRef 表达式|61轮有方法，多组类未配对|grep 类和方法→+3 BasicExpressionsTests|1|合并行号与类名，不能替代同批其余方法
+5|S|多对多 exclude|61轮有方法，64轮类表未消歧|awk 定界→ManyToManyExcludeTest|1|替代行号回溯
+6|U|查询克隆重标记|已有局部类表，无该方法定义|清理临时文件→跑 queries、expressions 大组，未恢复单项|未知|仅试探近似名，整组不证实单项
+7|P|迁移移除组合约束|未见该方法，名称中 unique/index 混淆|三次 grep 逐步缩词→+4 OperationTests.test_alter_index_together_remove_with_unique_together|3轮到近名，非同名|词重叠可能替代缩词搜索，需核对 index 与 unique 语义
+8|S|日期过滤器本地化|11轮有方法缺类|sed 文件头→DateTests|1|替代文件头定位
+9|S|模板禁止调用|无确证类或方法|grep 与 discover 并行→CallableVariablesTests.test_do_not_call|1轮到近名|可搜近名，需确认截短后语义
+10|S|LiveServer 数据库写入|46轮有方法，先前类未绑定|sed/grep→LiveServerDatabase|1|定位写入测试所属类
+11|S|urlize 第09例|9轮有方法，单复数不明|grep→UrlizeTests|1|更正类名复数
+12|U|urlizetrunc 标题用例|12轮只见类名，无 test_title 证据|转为手工 urlize 样例，+3 跑过滤器组|未知|仅能尝试 title 近名，未证实存在
+13|S|禁用删除额外表单|4轮方法已见，类不明|grep→FormsFormsetTestCase|1|仅定位该方法，另一空表单目标另计
+14|P|空表单未绑定|3轮有方法，6轮类表未与之配对|转去复制改写和复现，+9 才跑 TestIsBoundBehavior|未知；9非查名轮数|按定义绑定类，不能替代中间复现或适配
+15|L|HTML URL 转换|3、8轮有方法，同轮已返回 TestUtilsHtml 类行|+1 直接跑 TestUtilsHtml|0追加查名|无需再展示同一类线索
+16|L|重复 fixture 目录|3轮有方法，同轮已见 TestFixtures 类行|+1 直接跑 TestFixtures|0追加查名|同轮查询已给出所需类
+17|S|Unicode 用户名校验|类已知，猜测的方法无定义|grep 方法→UsernameValidatorsTests.test_unicode_validator|1轮到近名|词匹配可提示，仍须排除 ASCII
+18|S|非法用户名|9轮方法已见，归错表单|sed→AuthenticationFormTest|1|确定方法所属表单
+19|U|加载已有 fixture 对象|42–44轮已查候选，未见目标方法|改跑 model_fields、serializers 和 fixtures 组，无单项确认|未知|同词方法多，不能确定已有对象场景
+20|S|日期截断|3轮见方法，类未绑定|grep→+2 awk 同时跑 DateFunctionTests|1|查日期方法；时间和时区需另验
+21|S|IN 子查询|47轮方法已见，类表不足|awk→ToFieldTests|1|替代行号回溯
+22|S|pathlib fixture 路径|3轮有方法未配类|grep→TestFixtures|1|定位路径用例，非整个三项验证
+23|U|禁用额外表单删除|5轮有方法未配类|discover 返回标签→查改入口→+4 FormsFormsetTestCase|纯原生未知；现成 discover 1|仅替代 discover，不替代改写
+24|S|多对多 exclude|40轮有方法，41轮类表未绑定|sed 定界→ManyToManyExcludeTest|1|直接关联行与类
+25|S|LiveServer 写数据库|15轮方法已见，归属不明|grep→LiveServerDatabase|1|定位写入测试，不覆盖同批子视图
+26|S|嵌套外层引用|98轮见方法，跨文件命中未定类|awk→BasicExpressionsTests|1|回溯方法所属类
+27|S|HTML URL 转换|2、3轮有方法未配类|grep→TestUtilsHtml|1|类方法映射
+28|S|禁用额外表单删除|4轮有方法未配类|grep→FormsFormsetTestCase|1|更正类名
+29|S|自定义用户重置确认|9轮有方法，类不明|sed→CustomUserPasswordResetTest|1|定位自定义用户类
+30|S|日期截断|4轮有方法未配类|discover 与 grep 并行→DateFunctionTests|1|定位日期用例，不把并行算两轮
+31|W|UUID 用户重置确认|11轮已见同名普通用户方法，目标要求 UUID|sed→UUIDUserPasswordResetTest.test_confirm_valid_custom_user 等|1轮到变体|精确优先会返回普通用户同名项而压掉所需变体
+32|L|有 Content-Length 的关闭连接|5轮源码已有 SingleTreadLiveServerViews 和方法|+1 直接跑 SingleTreadLiveServerViews|0追加查名|已有完整配对
+33|S|聚合子查询分组|58、59轮有方法缺类|grep→AggregateTestCase 批跑|1|只查一个标签
+34|A|普通 exclude|33轮方法已见，类过滤遗漏数字后缀|describe→discover 未覆盖→sed/grep→+4 ExcludeTest17600|1原生；混合3|精确 AST 定位能绕过说明、失败发现及类边界查找；不优于一次原生 grep
+35|S|重复 fixture 目录|2、3轮见方法缺类|grep→TestFixtures 批跑|1|只查一个标签
+36|U|禁用额外表单删除|4轮有方法缺类|discover→FormsFormsetTestCase|纯原生未知；现成 discover 1|替代一次发现
+37|P|排序并删除表单|仅见额外表单方法，目标名疑似多一个 s|+1 已试 test_formset_with_ordering_and_deletion，+2 同名实际跑到|0追加查名；无原生对照|近名提示可能有用，但历史直接修正，不能证明需要
+38|S|重复 fixture 目录|7轮有方法缺类|grep→TestFixtures 批跑|1|类名定位
+39|A|重复 fixture 目录|3轮有方法，4轮文件头是其他类|discover 未覆盖→grep→+3 TestFixtures|1原生；混合2|直接按方法找类，替代失败发现和补查，原生也只需一次
+40|W|自定义命令帮助|仅在 user_commands 猜方法，无目标证据|grep 本模块→转 admin_scripts→+3 CommandTypes.test_help 等|2轮转到另一模块|单文件索引无法定位跨模块目标
+41|A|重复 fixture 目录|3轮已见方法缺类|discover 摘要 covered=false→grep→+3 TestFixtures|1原生；混合2|可替代未覆盖的发现与补查；未还原内部原因
+42|U|禁止调用模板变量|13轮有方法缺类|discover→CallableVariablesTests|纯原生未知；现成 discover 1|仅替代发现，不替代四项验证

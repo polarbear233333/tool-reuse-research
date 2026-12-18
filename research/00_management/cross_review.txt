@@ -1,0 +1,8 @@
+prefix 42 labels Counter({'S': 24, 'U': 7, 'P': 3, 'L': 3, 'A': 3, 'W': 2})
+executions Counter({'借用模板重新编写': 11, '基本完全重写': 4, '直接执行': 1}) unmarked Counter({'没有使用相关经验（可观察）': 26, '证据不足': 8})
+lock c82e34c9e914beae89eaad132ba73db1e9ad929463c9274623b0bb9aa7f66a5c 37
+ancestor ids 236 unresolved 0
+B09-01 django__django-14089 ['D', 'A', 'C', 'B'] ['django__django-11603', 'django__django-13741', 'django__django-15280', 'django__django-16145', 'django__django-16333', 'django__django-16901']
+B09-02 django__django-13023 ['A', 'C', 'B', 'D'] ['django__django-11603', 'django__django-13741', 'django__django-15280', 'django__django-16145', 'django__django-16333', 'django__django-16901']
+B09-04 django__django-16527 ['B', 'D', 'A', 'C'] ['django__django-11603', 'django__django-13741', 'django__django-15280', 'django__django-16145', 'django__django-16333', 'django__django-16901']
+B09-06 django__django-11815 ['C', 'B', 'D', 'A'] ['django__django-12125']

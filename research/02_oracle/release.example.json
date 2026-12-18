@@ -1,0 +1,38 @@
+{
+  "approved": false,
+  "reviewer": "",
+  "lock": "",
+  "provider_sha": "",
+  "no_leak": false,
+  "network": false,
+  "provider_audit": false,
+  "blind_rubric": false,
+  "tools": false,
+  "resources": false,
+  "cost": {
+    "B09-01": {
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "notes": ""
+    },
+    "B09-02": {
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "notes": ""
+    },
+    "B09-04": {
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "notes": ""
+    },
+    "B09-06": {
+      "prepare_s": null,
+      "adapt_s": null,
+      "review_s": null,
+      "notes": ""
+    }
+  }
+}

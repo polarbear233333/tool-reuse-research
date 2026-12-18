@@ -1,0 +1,94 @@
+[
+  {
+    "task_id": "django__django-13028",
+    "module": "expressions_window.tests",
+    "method": "test_invalid_filter",
+    "error_type": "missing_class",
+    "evidence_round": 11,
+    "node_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+    ],
+    "count": 1,
+    "status": "passed",
+    "returncode": 0,
+    "native_ids": [],
+    "awk_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+    ],
+    "original_ids": [],
+    "V04_ids": [],
+    "dynamic_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+    ],
+    "original_fallback_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+    ],
+    "V04_fallback_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_invalid_filter"
+    ],
+    "image": "sha256:4250631872579b9eb6731a16a489ba31be1efff3e0c1e0eb2a7feb24215ce92b",
+    "head": "d7c675aaf506d0f2adeb15f920508e8a486aa1ec"
+  },
+  {
+    "task_id": "django__django-13028",
+    "module": "expressions_window.tests",
+    "method": "test_conditional_annotation",
+    "error_type": "missing_method",
+    "evidence_round": 13,
+    "node_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_conditional_annotation"
+    ],
+    "count": 1,
+    "status": "passed",
+    "returncode": 0,
+    "native_ids": [],
+    "awk_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_conditional_annotation"
+    ],
+    "original_ids": [],
+    "V04_ids": [],
+    "dynamic_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_conditional_annotation"
+    ],
+    "original_fallback_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_conditional_annotation"
+    ],
+    "V04_fallback_ids": [
+      "expressions_window.tests.NonQueryWindowTests.test_conditional_annotation"
+    ],
+    "image": "sha256:4250631872579b9eb6731a16a489ba31be1efff3e0c1e0eb2a7feb24215ce92b",
+    "head": "d7c675aaf506d0f2adeb15f920508e8a486aa1ec"
+  },
+  {
+    "task_id": "django__django-14140",
+    "module": "expressions.tests",
+    "method": "test_boolean_expression_combined_with_empty_Q",
+    "error_type": "missing_class",
+    "evidence_round": 26,
+    "node_ids": [
+      "expressions.tests.BasicExpressionsTests.test_boolean_expression_combined_with_empty_Q"
+    ],
+    "count": 1,
+    "status": "passed",
+    "returncode": 0,
+    "native_ids": [
+      "expressions.tests.BasicExpressionsTests.test_boolean_expression_combined_with_empty_Q"
+    ],
+    "awk_ids": [
+      "expressions.tests.BasicExpressionsTests.test_boolean_expression_combined_with_empty_Q"
+    ],
+    "original_ids": [],
+    "V04_ids": [],
+    "dynamic_ids": [
+      "expressions.tests.BasicExpressionsTests.test_boolean_expression_combined_with_empty_Q"
+    ],
+    "original_fallback_ids": [
+      "expressions.tests.BasicExpressionsTests.test_boolean_expression_combined_with_empty_Q"
+    ],
+    "V04_fallback_ids": [
+      "expressions.tests.BasicExpressionsTests.test_boolean_expression_combined_with_empty_Q"
+    ],
+    "image": "sha256:240a043512ae9cd079c4de5ff3a488d992265d3f4bc7ab51c81861dbb30c07a7",
+    "head": "a49186dd69902e79976e9abd61c2dadd42cb7afe"
+  }
+]
