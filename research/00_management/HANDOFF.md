@@ -16,3 +16,9 @@
 - 3：请给原版/V04/新入口同起点的参数来源和实际测试 ID 集合，区分逻辑推断和实际执行。
 - 4：请提供前缀回放、独立人工标签、漏报分母、重复抑制及额外字节与延迟；不要读未来响应。
 - 交接字段：task_id、快照哈希、操作目标、当时可见线索、脚本版本、执行 request_id、实际事实、失败/回退、资源边界。后续审查见 04_agent_progress.md。
+
+
+## 第二轮交付后复核：当前阻塞以此为准
+详见 07_p0_decision.md。1 标记13028已用于诊断、06为语义近邻。2 把工程验收也统一到 bridge，固定非代理端点证据、带重试的盲审索引与成本映射；未测人工工时保留未知，不能填0。3/4 暂停推广，先证实存在单目标自然机会且能超过 awk 一步；04关键词场景不计错标签阳性。
+
+新增 attempt_ledger.py，输入 JSONL 按每个物理运行一行，同题同组按时间排序。字段 experiment（包含批次）、task、arm、attempt（全局唯一）、parent（补跑指向上次）、reason（original/infra/direct_adoption）、pr（none_observed/search/read/direct/uncertain）、network=bridge、guard=false、config_hash（去输出路径等后）、evidence（证据位置）、success（布尔，设施无效才用null）、tokens、api、seconds（未知null）。从标准输入读取。无需原始命令内容。分原始、重跑、累计和按规则最后结果，不按分数重选；累计只用来算消耗，不作为任务准确率。已用合成记录检查重复、漂移、未知成本、补跑转错和二次采用。仍需2将真实审计与事件导出接入，不得伪造记录。
