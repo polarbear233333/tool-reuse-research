@@ -1,0 +1,407 @@
+group,task,first,first_msg0,trigger,msg0,operation,reason,later6,run
+b05,astropy__astropy-13579,8,17,11,23,astropy.wcs.WCS,same_assignment,,iter3-b05-tracking60-none-astropy-astropy-13579
+b05,astropy__astropy-13579,20,41,22,45,sl.world_to_pixel_values,same_assignment,,iter3-b05-tracking60-none-astropy-astropy-13579
+b05,astropy__astropy-13579,20,41,22,45,w.pixel_to_world_values,same_assignment,,iter3-b05-tracking60-none-astropy-astropy-13579
+b05,django__django-11880,4,11,5,14,copy.deepcopy,same_assignment,,iter3-b05-tracking60-none-django-django-11880
+b05,django__django-11880,4,11,5,14,forms.CharField,same_assignment,,iter3-b05-tracking60-none-django-django-11880
+b05,django__django-12325,22,49,23,51,Child.check,same_assignment,,iter3-b05-tracking60-none-django-django-12325
+b05,django__django-12325,22,49,23,51,ParkingLot.check,same_assignment,,iter3-b05-tracking60-none-django-django-12325
+b05,django__django-12325,22,49,23,51,ParkingLot2.check,same_assignment,,iter3-b05-tracking60-none-django-django-12325
+b05,django__django-12325,22,49,23,51,django.setup,same_assignment,,iter3-b05-tracking60-none-django-django-12325
+b05,django__django-12325,22,49,23,51,models.OneToOneField,same_assignment,,iter3-b05-tracking60-none-django-django-12325
+b05,django__django-12325,22,49,23,51,settings.configure,same_assignment,,iter3-b05-tracking60-none-django-django-12325
+b05,django__django-13363,8,17,10,21,DTModel.objects.annotate,same_assignment,11,iter3-b05-tracking60-none-django-django-13363
+b05,django__django-13363,8,17,10,21,django.setup,same_assignment,11,iter3-b05-tracking60-none-django-django-13363
+b05,django__django-13363,8,17,10,21,pytz.timezone,same_assignment,11,iter3-b05-tracking60-none-django-django-13363
+b05,django__django-13363,8,17,10,21,sys.path.insert,same_assignment,11,iter3-b05-tracking60-none-django-django-13363
+b05,django__django-13363,10,21,11,23,settings.configure,same_assignment,,iter3-b05-tracking60-none-django-django-13363
+b05,django__django-14011,25,67,26,69,basehttp.ThreadedWSGIServer,same_assignment,,iter3-b05-tracking60-none-django-django-14011
+b05,django__django-14011,25,67,26,69,mock.patch.object,same_assignment,,iter3-b05-tracking60-none-django-django-14011
+b05,django__django-14011,25,67,26,69,process.assert_called_once,same_assignment,,iter3-b05-tracking60-none-django-django-14011
+b05,django__django-14011,25,67,26,69,server.process_request_thread,same_assignment,,iter3-b05-tracking60-none-django-django-14011
+b05,django__django-14011,25,67,26,69,server.server_close,same_assignment,,iter3-b05-tracking60-none-django-django-14011
+b05,django__django-16642,4,14,5,16,response.close,same_assignment,7,iter3-b05-tracking60-none-django-django-16642
+b05,django__django-16642,4,14,5,16,tempfile.NamedTemporaryFile,same_assignment,7,iter3-b05-tracking60-none-django-django-16642
+b05,matplotlib__matplotlib-20826,6,24,7,28,ax.clear,same_assignment,12 13,iter3-b05-tracking60-none-matplotlib-matplotlib-20826
+b05,matplotlib__matplotlib-20826,6,24,7,28,ax.xaxis.get_major_ticks,same_assignment,12 13,iter3-b05-tracking60-none-matplotlib-matplotlib-20826
+b05,matplotlib__matplotlib-20826,6,24,7,28,fig.canvas.draw,same_assignment,12 13,iter3-b05-tracking60-none-matplotlib-matplotlib-20826
+b05,matplotlib__matplotlib-20826,6,24,7,28,plt.subplots,same_assignment,12 13,iter3-b05-tracking60-none-matplotlib-matplotlib-20826
+b05,matplotlib__matplotlib-20826,6,24,7,28,t.label1.get_visible,same_assignment,12 13,iter3-b05-tracking60-none-matplotlib-matplotlib-20826
+b05,matplotlib__matplotlib-20826,6,24,7,28,t.label2.get_visible,same_assignment,,iter3-b05-tracking60-none-matplotlib-matplotlib-20826
+b05,matplotlib__matplotlib-20826,12,45,13,49,t.tick2line.get_visible,same_assignment,,iter3-b05-tracking60-none-matplotlib-matplotlib-20826
+b05,matplotlib__matplotlib-26208,4,15,5,19,ax1.stackplot,same_assignment,,iter3-b05-tracking60-none-matplotlib-matplotlib-26208
+b05,matplotlib__matplotlib-26208,4,15,5,19,ax1.twinx,same_assignment,,iter3-b05-tracking60-none-matplotlib-matplotlib-26208
+b05,matplotlib__matplotlib-26208,4,15,5,19,ax2.plot,same_assignment,,iter3-b05-tracking60-none-matplotlib-matplotlib-26208
+b05,matplotlib__matplotlib-26208,4,15,5,19,plt.subplots,same_assignment,,iter3-b05-tracking60-none-matplotlib-matplotlib-26208
+b05,scikit-learn__scikit-learn-10297,5,14,6,17,lm.RidgeClassifierCV,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-10297
+b05,scikit-learn__scikit-learn-10297,5,14,6,17,np.arange,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-10297
+b05,scikit-learn__scikit-learn-10297,5,14,6,17,np.random.RandomState,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-10297
+b05,scikit-learn__scikit-learn-10297,5,14,6,17,r.fit,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-10297
+b05,scikit-learn__scikit-learn-10297,5,14,6,17,rng.randint,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-10297
+b05,scikit-learn__scikit-learn-10297,5,14,6,17,rng.randn,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-10297
+b05,scikit-learn__scikit-learn-25232,20,47,21,50,imp.fit_transform,same_assignment,23 27,iter3-b05-tracking60-none-scikit-learn-scikit-learn-25232
+b05,scikit-learn__scikit-learn-25232,20,47,21,50,np.array,same_assignment,23 27,iter3-b05-tracking60-none-scikit-learn-scikit-learn-25232
+b05,scikit-learn__scikit-learn-25232,29,68,30,70,imp._get_ordered_idx,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-25232
+b05,scikit-learn__scikit-learn-25232,29,68,30,70,imp._initial_imputation,same_assignment,,iter3-b05-tracking60-none-scikit-learn-scikit-learn-25232
+b05,sympy__sympy-18199,4,9,6,13,bad.append,same_assignment,,iter3-b05-tracking60-none-sympy-sympy-18199
+b06,astropy__astropy-13236,30,80,31,83,Table.read,same_assignment,,iter3-b06-tracking60-none-astropy-astropy-13236
+b06,astropy__astropy-13236,30,80,31,83,np.all,same_assignment,,iter3-b06-tracking60-none-astropy-astropy-13236
+b06,astropy__astropy-13236,30,80,31,83,np.array,same_assignment,,iter3-b06-tracking60-none-astropy-astropy-13236
+b06,astropy__astropy-13236,30,80,31,83,t.write,same_assignment,,iter3-b06-tracking60-none-astropy-astropy-13236
+b06,astropy__astropy-13453,15,43,16,46,ascii.write,two_errors,18,iter3-b06-tracking60-none-astropy-astropy-13453
+b06,astropy__astropy-13453,15,43,16,46,out.getvalue,two_errors,18,iter3-b06-tracking60-none-astropy-astropy-13453
+b06,django__django-11880,3,12,4,16,copy.deepcopy,same_assignment,6 7,iter3-b06-tracking60-none-django-django-11880
+b06,django__django-11880,3,12,4,16,forms.CharField,same_assignment,7,iter3-b06-tracking60-none-django-django-11880
+b06,django__django-12209,18,62,19,64,Sample.objects.create,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,Sample.objects.filter,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,connection.schema_editor,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,django.setup,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,models.CharField,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,models.UUIDField,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,s0.save_base,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,se.create_model,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-12209,18,62,19,64,settings.configure,same_assignment,,iter3-b06-tracking60-none-django-django-12209
+b06,django__django-13551,8,23,9,26,User.objects.create_user,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-13551,8,23,9,26,connection.creation.create_test_db,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-13551,8,23,9,26,connection.creation.destroy_test_db,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-13551,8,23,9,26,django.setup,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-13551,8,23,9,26,generator.check_token,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-13551,8,23,9,26,generator.make_token,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-13551,8,23,9,26,settings.configure,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-13551,8,23,9,26,user.save,same_assignment,,iter3-b06-tracking60-none-django-django-13551
+b06,django__django-14351,10,28,11,30,Author.objects.annotate,same_assignment,16 17,iter3-b06-tracking60-none-django-django-14351
+b06,django__django-14351,10,28,11,30,Book.objects.all,same_assignment,16 17,iter3-b06-tracking60-none-django-django-14351
+b06,django__django-14351,10,28,11,30,django.setup,same_assignment,16 17,iter3-b06-tracking60-none-django-django-14351
+b06,django__django-14351,16,41,17,43,settings.configure,two_errors,,iter3-b06-tracking60-none-django-django-14351
+b06,django__django-16569,3,8,4,11,forms.CharField,same_assignment,,iter3-b06-tracking60-none-django-django-16569
+b06,django__django-16569,3,8,4,11,forms.formset_factory,same_assignment,,iter3-b06-tracking60-none-django-django-16569
+b06,matplotlib__matplotlib-26208,33,77,34,79,ax.add_collection,same_assignment,,iter3-b06-tracking60-none-matplotlib-matplotlib-26208
+b06,matplotlib__matplotlib-26208,33,77,34,79,ax.relim,same_assignment,,iter3-b06-tracking60-none-matplotlib-matplotlib-26208
+b06,matplotlib__matplotlib-26208,33,77,34,79,matplotlib.use,same_assignment,,iter3-b06-tracking60-none-matplotlib-matplotlib-26208
+b06,matplotlib__matplotlib-26208,33,77,34,79,plt.subplots,same_assignment,,iter3-b06-tracking60-none-matplotlib-matplotlib-26208
+b06,matplotlib__matplotlib-26208,33,77,34,79,transforms.blended_transform_factory,same_assignment,,iter3-b06-tracking60-none-matplotlib-matplotlib-26208
+b06,pydata__xarray-7229,12,45,13,47,obj.coords.items,same_assignment,,iter3-b06-tracking60-none-pydata-xarray-7229
+b06,pydata__xarray-7229,12,45,13,47,x.where,same_assignment,,iter3-b06-tracking60-none-pydata-xarray-7229
+b06,pydata__xarray-7229,12,45,13,47,xr.DataArray,same_assignment,,iter3-b06-tracking60-none-pydata-xarray-7229
+b06,scikit-learn__scikit-learn-10297,7,15,8,17,lm.RidgeClassifierCV,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-10297
+b06,scikit-learn__scikit-learn-10297,7,15,8,17,np.arange,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-10297
+b06,scikit-learn__scikit-learn-10297,7,15,8,17,np.random.RandomState,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-10297
+b06,scikit-learn__scikit-learn-10297,7,15,8,17,rng.randint,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-10297
+b06,scikit-learn__scikit-learn-10297,7,15,8,17,rng.randn,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-10297
+b06,scikit-learn__scikit-learn-10297,7,15,8,17,rr.get_params,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-10297
+b06,scikit-learn__scikit-learn-10297,7,15,8,17,rr.predict,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-10297
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,imputer.fit_transform,two_errors,29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,np.arange,two_errors,29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,np.array,two_errors,24 26 27 29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,np.isnan,two_errors,29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,np.random.RandomState,two_errors,29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,np.testing.assert_array_equal,two_errors,29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,rng.randint,two_errors,29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,22,50,23,53,rng.randn,two_errors,29,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,24,56,26,60,imputer._get_ordered_idx,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,24,56,26,60,imputer._initial_imputation,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,scikit-learn__scikit-learn-25232,24,56,26,60,imputer._validate_params,same_assignment,,iter3-b06-tracking60-none-scikit-learn-scikit-learn-25232
+b06,sympy__sympy-12481,18,37,19,39,cycles.append,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-12481
+b06,sympy__sympy-12481,18,37,19,39,mapping.get,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-12481
+b06,sympy__sympy-12481,18,37,19,39,random.randint,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-12481
+b06,sympy__sympy-12481,18,37,19,39,random.sample,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-12481
+b06,sympy__sympy-16450,12,25,14,29,x.assumptions0.items,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-16450
+b06,sympy__sympy-16450,12,25,14,29,xp.assumptions0.get,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-16450
+b06,sympy__sympy-17655,1,3,3,9,ge.Point,same_assignment,7,iter3-b06-tracking60-none-sympy-sympy-17655
+b06,sympy__sympy-18199,4,14,6,21,bad.append,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-18199
+b06,sympy__sympy-19040,5,12,6,14,options.build_options,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,5,12,6,14,p.factor_list,same_assignment,,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,11,24,12,26,QQ.algebraic_field,two_errors,,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,11,24,13,28,densebasic.dmp_ground_LC,two_errors,15 18 19,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,11,24,13,28,densebasic.dmp_ground_monic,two_errors,15 18,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,11,24,13,28,factortools.dmp_factor_list_include,two_errors,15 18 19,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,11,24,13,28,factortools.dmp_trial_division,two_errors,15 18 19,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,11,24,13,28,sqfreetools.dmp_sqf_norm,two_errors,15 18 19,iter3-b06-tracking60-none-sympy-sympy-19040
+b06,sympy__sympy-19040,11,24,13,28,sqfreetools.dmp_sqf_part,two_errors,15 18 19,iter3-b06-tracking60-none-sympy-sympy-19040
+b07,astropy__astropy-13579,4,12,6,17,astropy.wcs.WCS,same_assignment,,iter3-b07-tracking60-none-astropy-astropy-13579
+b07,astropy__astropy-13579,4,12,6,17,astropy.wcs.utils.wcs_to_celestial_frame,same_assignment,,iter3-b07-tracking60-none-astropy-astropy-13579
+b07,astropy__astropy-13579,4,12,6,17,astropy.wcs.wcsapi.SlicedLowLevelWCS,same_assignment,,iter3-b07-tracking60-none-astropy-astropy-13579
+b07,astropy__astropy-13579,4,12,6,17,ll.pixel_to_world_values,same_assignment,,iter3-b07-tracking60-none-astropy-astropy-13579
+b07,astropy__astropy-13579,4,12,6,17,ll.world_to_pixel_values,same_assignment,,iter3-b07-tracking60-none-astropy-astropy-13579
+b07,astropy__astropy-13579,4,12,6,17,w.pixel_to_world_values,same_assignment,,iter3-b07-tracking60-none-astropy-astropy-13579
+b07,django__django-11734,10,34,12,38,Author.objects.create,two_errors,13 14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,10,34,12,38,Number.objects.create,two_errors,13 14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,10,34,12,38,Tag.objects.create,two_errors,13 14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,10,34,12,38,connection.schema_editor,two_errors,13 14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,10,34,12,38,django.setup,two_errors,13 14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,10,34,12,38,editor.create_model,two_errors,13 14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,10,34,12,38,settings.configure,two_errors,13 14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,ExtraInfo.objects.create,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,Item.objects.create,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,Item.objects.exclude,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,Item.objects.filter,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,NamedCategory.objects.create,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,Note.objects.create,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,Number.objects.annotate,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,item1.tags.add,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,item2.tags.add,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-11734,12,38,13,40,timezone.now,two_errors,14,iter3-b07-tracking60-none-django-django-11734
+b07,django__django-14311,8,21,9,24,autoreload.get_child_arguments,same_assignment,,iter3-b07-tracking60-none-django-django-14311
+b07,django__django-14311,8,21,9,24,mock.patch.dict,same_assignment,,iter3-b07-tracking60-none-django-django-14311
+b07,django__django-14311,8,21,9,24,mock.patch.object,same_assignment,,iter3-b07-tracking60-none-django-django-14311
+b07,django__django-15268,17,42,18,46,migrations.AlterIndexTogether,two_errors,,iter3-b07-tracking60-none-django-django-15268
+b07,django__django-15268,17,42,18,46,migrations.AlterUniqueTogether,two_errors,,iter3-b07-tracking60-none-django-django-15268
+b07,django__django-15572,4,15,6,19,Path.cwd,two_errors,7 10 12,iter3-b07-tracking60-none-django-django-15572
+b07,django__django-15572,4,15,6,19,autoreload.get_template_directories,two_errors,7 10 12,iter3-b07-tracking60-none-django-django-15572
+b07,django__django-15572,4,15,6,19,autoreload.template_changed,two_errors,7 12,iter3-b07-tracking60-none-django-django-15572
+b07,django__django-15572,4,15,6,19,django.setup,two_errors,7 10 12,iter3-b07-tracking60-none-django-django-15572
+b07,django__django-15572,4,15,6,19,engines.all,two_errors,7,iter3-b07-tracking60-none-django-django-15572
+b07,django__django-15572,4,15,6,19,l.get_dirs,two_errors,7,iter3-b07-tracking60-none-django-django-15572
+b07,django__django-15572,6,19,7,21,settings.configure,same_assignment,10 12,iter3-b07-tracking60-none-django-django-15572
+b07,django__django-16642,16,49,17,52,io.BytesIO,same_assignment,,iter3-b07-tracking60-none-django-django-16642
+b07,django__django-16642,16,49,17,52,response.has_header,same_assignment,,iter3-b07-tracking60-none-django-django-16642
+b07,pydata__xarray-7229,6,16,7,18,xr.DataArray,same_assignment,,iter3-b07-tracking60-none-pydata-xarray-7229
+b07,pydata__xarray-7229,6,16,7,18,xr.where,same_assignment,,iter3-b07-tracking60-none-pydata-xarray-7229
+b07,scikit-learn__scikit-learn-13779,8,22,9,25,np.ones,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-13779
+b07,scikit-learn__scikit-learn-13779,8,22,9,25,reg.fit,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-13779
+b07,scikit-learn__scikit-learn-13779,8,22,9,25,reg.set_params,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-13779
+b07,scikit-learn__scikit-learn-13779,8,22,9,25,warnings.filterwarnings,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-13779
+b07,scikit-learn__scikit-learn-25232,26,69,27,72,imp.fit_transform,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-25232
+b07,scikit-learn__scikit-learn-25232,26,69,27,72,np.allclose,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-25232
+b07,scikit-learn__scikit-learn-25232,26,69,27,72,np.isfinite,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-25232
+b07,scikit-learn__scikit-learn-25232,26,69,27,72,np.isnan,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-25232
+b07,scikit-learn__scikit-learn-25232,26,69,27,72,np.random.RandomState,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-25232
+b07,scikit-learn__scikit-learn-25232,26,69,27,72,rng.randn,same_assignment,,iter3-b07-tracking60-none-scikit-learn-scikit-learn-25232
+b07,sphinx-doc__sphinx-9258,7,25,8,27,f.make_xrefs,same_assignment,10,iter3-b07-tracking60-none-sphinx-doc-sphinx-9258
+b07,sphinx-doc__sphinx-9258,7,25,8,27,n.astext,same_assignment,10,iter3-b07-tracking60-none-sphinx-doc-sphinx-9258
+b07,sphinx-doc__sphinx-9698,7,15,9,19,method.get_index_text,same_assignment,,iter3-b07-tracking60-none-sphinx-doc-sphinx-9698
+b07,sphinx-doc__sphinx-9698,7,15,9,19,object.__new__,same_assignment,,iter3-b07-tracking60-none-sphinx-doc-sphinx-9698
+b07,sympy__sympy-16450,11,23,13,27,xp.subs,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-16450
+b07,sympy__sympy-17655,30,61,31,63,ge.Point,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-17655
+b07,sympy__sympy-17655,30,61,31,63,sympy.sympify,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-17655
+b07,sympy__sympy-19040,7,19,8,21,options.build_options,two_errors,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,7,19,8,21,p.factor_list,two_errors,9 10,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_compose,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_convert,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_ext_factor,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_factor_list_include,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_ground_LC,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_ground_monic,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_inner_gcd,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_raise,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_sqf_norm,same_assignment,15 16 17,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_sqf_part,same_assignment,15 16 17,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,12,30,14,34,ft.dmp_trial_division,same_assignment,,iter3-b07-tracking60-none-sympy-sympy-19040
+b07,sympy__sympy-19040,15,36,16,39,ft.dmp_degree_list,two_errors,17,iter3-b07-tracking60-none-sympy-sympy-19040
+b08,astropy__astropy-13033,16,33,17,35,ts.copy,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13033
+b08,astropy__astropy-13033,16,33,17,35,ts_2cols_required.remove_column,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13033
+b08,astropy__astropy-13236,11,30,12,32,cls.read,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13236
+b08,astropy__astropy-13236,11,30,12,32,np.all,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13236
+b08,astropy__astropy-13236,11,30,12,32,np.array,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13236
+b08,astropy__astropy-13236,11,30,12,32,os.path.join,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13236
+b08,astropy__astropy-13236,11,30,12,32,t.write,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13236
+b08,astropy__astropy-13236,11,30,12,32,tempfile.TemporaryDirectory,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13236
+b08,astropy__astropy-13579,17,35,18,37,astropy.wcs.WCS,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13579
+b08,astropy__astropy-13579,17,35,18,37,np.array,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13579
+b08,astropy__astropy-13579,17,35,18,37,np.testing.assert_allclose,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13579
+b08,astropy__astropy-13579,17,35,18,37,s.pixel_to_world_values,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13579
+b08,astropy__astropy-13579,17,35,18,37,s.world_to_pixel_values,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13579
+b08,astropy__astropy-13579,17,35,18,37,s2.pixel_to_world_values,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13579
+b08,astropy__astropy-13579,17,35,18,37,s2.world_to_pixel_values,same_assignment,,iter3-b08-tracking60-none-astropy-astropy-13579
+b08,django__django-11734,7,27,9,31,Author.objects.create,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,ExtraInfo.objects.create,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,Item.objects.create,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,Item.objects.exclude,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,Item.objects.filter,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,NamedCategory.objects.create,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,Note.objects.create,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,Number.objects.annotate,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,Number.objects.create,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,Tag.objects.create,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,connection.creation.create_test_db,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,connection.creation.destroy_test_db,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,django.setup,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,item.tags.add,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,os.environ.setdefault,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,timezone.now,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-11734,7,27,9,31,traceback.print_exc,same_assignment,,iter3-b08-tracking60-none-django-django-11734
+b08,django__django-12304,7,17,8,20,template.render,same_assignment,,iter3-b08-tracking60-none-django-django-12304
+b08,django__django-13363,7,24,9,29,DTModel.objects.annotate,same_assignment,,iter3-b08-tracking60-none-django-django-13363
+b08,django__django-13363,7,24,9,29,django.setup,same_assignment,,iter3-b08-tracking60-none-django-django-13363
+b08,django__django-13363,7,24,9,29,pytz.timezone,same_assignment,,iter3-b08-tracking60-none-django-django-13363
+b08,django__django-14011,19,39,20,41,close_connections.assert_called_once_with,same_assignment,,iter3-b08-tracking60-none-django-django-14011
+b08,django__django-14011,19,39,20,41,mock.Mock,same_assignment,,iter3-b08-tracking60-none-django-django-14011
+b08,django__django-14011,19,39,20,41,mock.patch.object,same_assignment,,iter3-b08-tracking60-none-django-django-14011
+b08,django__django-14011,19,39,20,41,server.close_request,same_assignment,,iter3-b08-tracking60-none-django-django-14011
+b08,django__django-14011,19,39,20,41,server.server_close,same_assignment,,iter3-b08-tracking60-none-django-django-14011
+b08,django__django-14311,17,43,18,45,autoreload.get_child_arguments,same_assignment,,iter3-b08-tracking60-none-django-django-14311
+b08,django__django-14311,17,43,18,45,mock.patch.dict,same_assignment,,iter3-b08-tracking60-none-django-django-14311
+b08,django__django-14311,17,43,18,45,mock.patch.object,same_assignment,,iter3-b08-tracking60-none-django-django-14311
+b08,django__django-15268,15,31,16,33,operations.AlterIndexTogether,same_assignment,,iter3-b08-tracking60-none-django-django-15268
+b08,django__django-15268,15,31,16,33,operations.AlterUniqueTogether,same_assignment,,iter3-b08-tracking60-none-django-django-15268
+b08,django__django-15268,15,31,16,33,optimizer.optimize,same_assignment,,iter3-b08-tracking60-none-django-django-15268
+b08,django__django-15741,4,13,5,15,django.setup,same_assignment,7 8,iter3-b08-tracking60-none-django-django-15741
+b08,django__django-15741,4,13,5,15,settings.configure,same_assignment,7 8,iter3-b08-tracking60-none-django-django-15741
+b08,django__django-15987,9,22,11,27,django.setup,same_assignment,,iter3-b08-tracking60-none-django-django-15987
+b08,matplotlib__matplotlib-20826,19,47,21,53,ax.xaxis.get_major_ticks,same_assignment,,iter3-b08-tracking60-none-matplotlib-matplotlib-20826
+b08,matplotlib__matplotlib-20826,19,47,21,53,plt.subplots,same_assignment,,iter3-b08-tracking60-none-matplotlib-matplotlib-20826
+b08,matplotlib__matplotlib-20826,19,47,21,53,tick2line.get_visible,same_assignment,,iter3-b08-tracking60-none-matplotlib-matplotlib-20826
+b08,scikit-learn__scikit-learn-10297,8,20,9,23,lm.RidgeClassifierCV,same_assignment,,iter3-b08-tracking60-none-scikit-learn-scikit-learn-10297
+b08,scikit-learn__scikit-learn-10297,8,20,9,23,np.logspace,same_assignment,,iter3-b08-tracking60-none-scikit-learn-scikit-learn-10297
+b08,scikit-learn__scikit-learn-10297,8,20,9,23,np.random.RandomState,same_assignment,,iter3-b08-tracking60-none-scikit-learn-scikit-learn-10297
+b08,scikit-learn__scikit-learn-10297,8,20,9,23,rng.randint,same_assignment,,iter3-b08-tracking60-none-scikit-learn-scikit-learn-10297
+b08,scikit-learn__scikit-learn-10297,8,20,9,23,rng.randn,same_assignment,,iter3-b08-tracking60-none-scikit-learn-scikit-learn-10297
+b08,scikit-learn__scikit-learn-25102,20,51,21,54,X.astype,two_errors,22,iter3-b08-tracking60-none-scikit-learn-scikit-learn-25102
+b08,scikit-learn__scikit-learn-25102,20,51,21,54,np.asarray,two_errors,22,iter3-b08-tracking60-none-scikit-learn-scikit-learn-25102
+b08,scikit-learn__scikit-learn-25102,20,51,21,54,out.dtypes.items,two_errors,22,iter3-b08-tracking60-none-scikit-learn-scikit-learn-25102
+b08,scikit-learn__scikit-learn-25102,20,51,21,54,out2.dtypes.items,two_errors,22,iter3-b08-tracking60-none-scikit-learn-scikit-learn-25102
+b08,scikit-learn__scikit-learn-25102,20,51,21,54,pd.cut,two_errors,22,iter3-b08-tracking60-none-scikit-learn-scikit-learn-25102
+b08,scikit-learn__scikit-learn-25102,20,51,21,54,sel.transform,two_errors,22,iter3-b08-tracking60-none-scikit-learn-scikit-learn-25102
+b08,sympy__sympy-18199,9,22,10,24,roots.get,two_errors,11,iter3-b08-tracking60-none-sympy-sympy-18199
+b08,sympy__sympy-18199,9,22,10,24,roots.setdefault,two_errors,11,iter3-b08-tracking60-none-sympy-sympy-18199
+b08,sympy__sympy-19040,16,38,17,40,p.factor_list,two_errors,18,iter3-b08-tracking60-none-sympy-sympy-19040
+b09,astropy__astropy-13236,13,45,15,50,np.all,same_assignment,16 17,iter3-b09-tracking60-none-astropy-astropy-13236
+b09,astropy__astropy-13236,13,45,15,50,np.array,same_assignment,16 17,iter3-b09-tracking60-none-astropy-astropy-13236
+b09,astropy__astropy-13236,13,45,15,50,np.dtype,same_assignment,16 17,iter3-b09-tracking60-none-astropy-astropy-13236
+b09,astropy__astropy-13236,13,45,15,50,np.ma.array,same_assignment,16 17,iter3-b09-tracking60-none-astropy-astropy-13236
+b09,astropy__astropy-13236,15,50,16,52,Table.read,two_errors,17,iter3-b09-tracking60-none-astropy-astropy-13236
+b09,astropy__astropy-13236,15,50,16,52,t.write,two_errors,17,iter3-b09-tracking60-none-astropy-astropy-13236
+b09,astropy__astropy-13236,16,52,17,54,tempfile.TemporaryDirectory,same_assignment,,iter3-b09-tracking60-none-astropy-astropy-13236
+b09,astropy__astropy-13579,4,12,5,15,astropy.wcs.WCS,same_assignment,10,iter3-b09-tracking60-none-astropy-astropy-13579
+b09,astropy__astropy-13579,4,12,5,15,w.world_to_pixel_values,same_assignment,10,iter3-b09-tracking60-none-astropy-astropy-13579
+b09,django__django-11880,3,9,4,11,forms.CharField,same_assignment,6,iter3-b09-tracking60-none-django-django-11880
+b09,django__django-13658,7,19,8,21,mock.Mock,same_assignment,11,iter3-b09-tracking60-none-django-django-13658
+b09,django__django-13658,7,19,8,21,mock.patch,same_assignment,11,iter3-b09-tracking60-none-django-django-13658
+b09,django__django-13658,7,19,8,21,utility.execute,same_assignment,11,iter3-b09-tracking60-none-django-django-13658
+b09,django__django-14311,7,17,8,20,autoreload.get_child_arguments,same_assignment,,iter3-b09-tracking60-none-django-django-14311
+b09,django__django-14311,7,17,8,20,mock.patch,same_assignment,,iter3-b09-tracking60-none-django-django-14311
+b09,django__django-14311,7,17,8,20,mock.patch.dict,same_assignment,,iter3-b09-tracking60-none-django-django-14311
+b09,django__django-14311,7,17,8,20,types.ModuleType,same_assignment,,iter3-b09-tracking60-none-django-django-14311
+b09,django__django-14351,37,75,38,77,Author.objects.annotate,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-14351,37,75,38,77,Author.objects.create,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-14351,37,75,38,77,ExtraInfo.objects.create,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-14351,37,75,38,77,Item.objects.all,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-14351,37,75,38,77,Item.objects.create,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-14351,37,75,38,77,Note.objects.create,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-14351,37,75,38,77,django.setup,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-14351,37,75,38,77,qs.count,same_assignment,,iter3-b09-tracking60-none-django-django-14351
+b09,django__django-15987,11,25,12,27,django.setup,two_errors,13,iter3-b09-tracking60-none-django-django-15987
+b09,django__django-15987,11,25,12,27,os.getcwd,two_errors,,iter3-b09-tracking60-none-django-django-15987
+b09,django__django-15987,11,25,12,27,os.path.join,two_errors,13,iter3-b09-tracking60-none-django-django-15987
+b09,django__django-15987,11,25,12,27,sys.path.insert,two_errors,13,iter3-b09-tracking60-none-django-django-15987
+b09,django__django-16642,12,27,13,29,io.BytesIO,same_assignment,,iter3-b09-tracking60-none-django-django-16642
+b09,django__django-16642,12,27,13,29,response.has_header,same_assignment,,iter3-b09-tracking60-none-django-django-16642
+b09,scikit-learn__scikit-learn-25102,30,77,31,79,np.array,same_assignment,,iter3-b09-tracking60-none-scikit-learn-scikit-learn-25102
+b09,scikit-learn__scikit-learn-25102,30,77,31,79,pd.DataFrame,same_assignment,,iter3-b09-tracking60-none-scikit-learn-scikit-learn-25102
+b09,scikit-learn__scikit-learn-25232,26,60,28,64,np.array,same_assignment,29 30,iter3-b09-tracking60-none-scikit-learn-scikit-learn-25232
+b09,sphinx-doc__sphinx-10435,4,15,5,20,b.highlight_block,same_assignment,,iter3-b09-tracking60-none-sphinx-doc-sphinx-10435
+b09,sphinx-doc__sphinx-9461,3,11,4,16,inspect.getattr_static,two_errors,6,iter3-b09-tracking60-none-sphinx-doc-sphinx-9461
+b09,sphinx-doc__sphinx-9461,3,11,4,16,inspect.isclassmethod,two_errors,6,iter3-b09-tracking60-none-sphinx-doc-sphinx-9461
+b09,sphinx-doc__sphinx-9461,3,11,4,16,inspect.isproperty,two_errors,6,iter3-b09-tracking60-none-sphinx-doc-sphinx-9461
+b09,sphinx-doc__sphinx-9461,3,11,4,16,inspect.isroutine,two_errors,6,iter3-b09-tracking60-none-sphinx-doc-sphinx-9461
+b09,sphinx-doc__sphinx-9461,4,16,6,25,pyinspect.getmembers,same_assignment,,iter3-b09-tracking60-none-sphinx-doc-sphinx-9461
+b09,sympy__sympy-19040,9,31,10,33,factors.append,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_compose,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_convert,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_degree_list,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_ext_factor,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_factor_list_include,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_ground_LC,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_ground_monic,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_inner_gcd,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_raise,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_sqf_norm,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_sqf_part,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19040,9,31,10,33,ft.dmp_trial_division,two_errors,12 13,iter3-b09-tracking60-none-sympy-sympy-19040
+b09,sympy__sympy-19954,14,37,15,39,G.minimal_blocks,same_assignment,,iter3-b09-tracking60-none-sympy-sympy-19954
+b09,sympy__sympy-19954,14,37,15,39,G.order,same_assignment,,iter3-b09-tracking60-none-sympy-sympy-19954
+b09,sympy__sympy-19954,14,37,15,39,G.sylow_subgroup,same_assignment,,iter3-b09-tracking60-none-sympy-sympy-19954
+b09,sympy__sympy-19954,14,37,15,39,S.order,same_assignment,,iter3-b09-tracking60-none-sympy-sympy-19954
+offline,astropy__astropy-13579,5,12,6,14,astropy.wcs.WCS,same_assignment,7,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,5,12,6,14,astropy.wcs.utils.wcs_to_celestial_frame,same_assignment,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,5,12,6,14,ll.pixel_to_world_values,same_assignment,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,5,12,6,14,ll.world_to_pixel_values,same_assignment,7,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,15,35,18,41,ll2.pixel_to_world_values,two_errors,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,15,35,18,41,ll2.world_to_pixel_values,two_errors,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,15,35,18,41,lln.world_to_pixel_values,two_errors,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,15,35,18,41,np.array,two_errors,19 20,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,15,35,18,41,np.ndim,two_errors,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,15,35,18,41,warnings.simplefilter,two_errors,19 20,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,15,35,18,41,wcs.world_to_pixel_values,two_errors,19 20,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,19,43,20,45,hl.world_to_pixel,same_assignment,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,19,43,20,45,np.testing.assert_allclose,same_assignment,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,astropy__astropy-13579,19,43,20,45,wcs.world_to_pixel,same_assignment,,diagnostic-s3offline27-shared-b00-none-astropy-astropy-13579
+offline,django__django-11880,3,9,4,11,forms.CharField,same_assignment,6 7,diagnostic-s3offline27-shared-b00-none-django-django-11880
+offline,django__django-11880,6,15,7,19,django.setup,same_assignment,,diagnostic-s3offline27-shared-b00-none-django-django-11880
+offline,django__django-11880,6,15,7,19,settings.configure,same_assignment,,diagnostic-s3offline27-shared-b00-none-django-django-11880
+offline,django__django-15987,15,41,17,47,django.setup,same_assignment,18 19,diagnostic-s3offline27-shared-b00-none-django-django-15987
+offline,django__django-15987,17,47,18,49,settings.configure,two_errors,19,diagnostic-s3offline27-shared-b00-none-django-django-15987
+offline,django__django-16642,7,18,8,21,io.BytesIO,same_assignment,,diagnostic-s3offline27-shared-b00-none-django-django-16642
+offline,django__django-16642,7,18,8,21,response.close,same_assignment,,diagnostic-s3offline27-shared-b00-none-django-django-16642
+offline,django__django-16642,7,18,8,21,tempfile.NamedTemporaryFile,same_assignment,,diagnostic-s3offline27-shared-b00-none-django-django-16642
+offline,matplotlib__matplotlib-26208,3,11,4,14,ax1.stackplot,same_assignment,7 8 9,diagnostic-s3offline27-shared-b00-none-matplotlib-matplotlib-26208
+offline,matplotlib__matplotlib-26208,3,11,4,14,ax1.twinx,same_assignment,7 8 9,diagnostic-s3offline27-shared-b00-none-matplotlib-matplotlib-26208
+offline,matplotlib__matplotlib-26208,3,11,4,14,ax2.plot,same_assignment,8 9,diagnostic-s3offline27-shared-b00-none-matplotlib-matplotlib-26208
+offline,matplotlib__matplotlib-26208,3,11,4,14,plt.subplots,same_assignment,7 8 9,diagnostic-s3offline27-shared-b00-none-matplotlib-matplotlib-26208
+offline,pydata__xarray-7229,24,73,25,75,r.coords.items,two_errors,26 27 31,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,24,73,25,75,r.data_vars.items,two_errors,26 27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,24,73,25,75,xr.DataArray,two_errors,26 27 29 30 31,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,24,73,25,75,xr.Dataset,two_errors,26 27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,24,73,25,75,xr.where,two_errors,26 27 29 30 31,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,25,75,26,77,cond.chunk,two_errors,27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,25,75,26,77,r.compute,two_errors,27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,25,75,26,77,x.chunk,two_errors,27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,25,75,26,77,xr.Variable,two_errors,27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,25,75,26,77,xr.set_options,two_errors,27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,pydata__xarray-7229,25,75,26,77,y.chunk,two_errors,27,diagnostic-s3offline27-shared-b00-none-pydata-xarray-7229
+offline,scikit-learn__scikit-learn-13779,13,27,14,29,np.ones,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-13779
+offline,scikit-learn__scikit-learn-13779,13,27,14,29,voter.fit,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-13779
+offline,scikit-learn__scikit-learn-13779,13,27,14,29,voter.set_params,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-13779
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,X_out.index.equals,two_errors,38,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,est.fit_transform,two_errors,38,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,np.array,two_errors,38,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,np.ones,two_errors,38,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,pd.DataFrame,two_errors,38 42,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,pd.Series,two_errors,38,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,selector.fit_transform,two_errors,38,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,35,86,37,90,y.astype,two_errors,38,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,37,90,38,92,X.astype,same_assignment,44,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,37,90,38,92,ohe.fit_transform,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,37,90,38,92,ohe_out.dtypes.astype,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,52,121,53,123,X.to_numpy,same_assignment,54,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,52,121,53,123,np.asarray,same_assignment,54,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25102,56,129,57,131,est.set_output,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25102
+offline,scikit-learn__scikit-learn-25232,22,56,23,59,imp.fit_transform,same_assignment,27 28,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25232
+offline,scikit-learn__scikit-learn-25232,22,56,23,59,np.array,same_assignment,27 28,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25232
+offline,scikit-learn__scikit-learn-25232,22,56,23,59,np.isnan,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25232
+offline,scikit-learn__scikit-learn-25232,27,70,28,72,imp.get_params,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25232
+offline,scikit-learn__scikit-learn-25232,27,70,28,72,out.tolist,same_assignment,,diagnostic-s3offline27-shared-b00-none-scikit-learn-scikit-learn-25232
+offline,sphinx-doc__sphinx-10323,48,106,50,110,directives.register_directive,same_assignment,,diagnostic-s3offline27-shared-b00-none-sphinx-doc-sphinx-10323
+offline,sphinx-doc__sphinx-10435,4,17,6,24,b.highlight_block,same_assignment,12,diagnostic-s3offline27-shared-b00-none-sphinx-doc-sphinx-10435
+offline,sphinx-doc__sphinx-9461,61,123,63,127,app.cleanup,two_errors,64 68,diagnostic-s3offline27-shared-b00-none-sphinx-doc-sphinx-9461
+offline,sympy__sympy-18199,12,33,13,36,bf.get,same_assignment,,diagnostic-s3offline27-shared-b00-none-sympy-sympy-18199
+offline,sympy__sympy-18199,12,33,13,36,bf.setdefault,same_assignment,,diagnostic-s3offline27-shared-b00-none-sympy-sympy-18199
+offline,sympy__sympy-18199,12,33,13,36,fails.append,same_assignment,,diagnostic-s3offline27-shared-b00-none-sympy-sympy-18199
+offline,sympy__sympy-19040,5,11,6,13,p.factor_list,same_assignment,,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,12,25,13,27,fs.append,same_assignment,,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,19,39,21,43,factors.insert,two_errors,23 24 25 27,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,24,49,25,51,ft.dmp_factor_list_include,same_assignment,27 30,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,24,49,25,51,ft.dmp_inner_gcd,same_assignment,27 30,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,24,49,25,51,ft.dmp_trial_division,same_assignment,27 30,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,24,49,25,51,ft.dup_ext_factor,same_assignment,27 30,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_compose,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_convert,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_degree,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_degree_list,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_ground_LC,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_ground_monic,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_primitive,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_raise,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_sqf_norm,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,27,55,30,61,ft.dmp_sqf_part,same_assignment,32 33 35,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,33,67,35,71,QQ.algebraic_field,same_assignment,,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+offline,sympy__sympy-19040,33,67,35,71,R.dmp_ext_factor,same_assignment,,diagnostic-s3offline27-shared-b00-none-sympy-sympy-19040
+bridge,sympy__sympy-19040,10,34,11,36,polyoptions.build_options,same_assignment,15,s3new-b08-baseline-sympy-sympy-19040
+bridge,sympy__sympy-19040,55,150,57,156,R.dmp_sqf_part,same_assignment,,s3new-b08-baseline-sympy-sympy-19040
+bridge,sympy__sympy-22080,36,74,37,76,e.subs,two_errors,38,s3new-b08-baseline-sympy-sympy-22080
+bridge,sympy__sympy-22080,36,74,37,76,inspect.getsource,two_errors,,s3new-b08-baseline-sympy-sympy-22080
+bridge,scikit-learn__scikit-learn-25232,12,35,13,37,np.array,same_assignment,16 17,s3new-b09-baseline-scikit-learn-scikit-learn-25232
+bridge,scikit-learn__scikit-learn-25232,16,44,17,46,imp.fit_transform,same_assignment,21 22,s3new-b09-baseline-scikit-learn-scikit-learn-25232
+bridge,scikit-learn__scikit-learn-25232,28,69,30,73,np.allclose,same_assignment,,s3new-b09-baseline-scikit-learn-scikit-learn-25232
+bridge,scikit-learn__scikit-learn-25232,28,69,30,73,np.isnan,same_assignment,,s3new-b09-baseline-scikit-learn-scikit-learn-25232
+bridge,sympy__sympy-19040,5,15,8,25,QQ.algebraic_field,two_errors,9 10 13 14,s3new-b09-baseline-sympy-sympy-19040
