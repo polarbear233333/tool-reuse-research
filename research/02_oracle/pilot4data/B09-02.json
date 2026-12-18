@@ -1,0 +1,37 @@
+{
+  "id": "B09-02",
+  "task_id": "django__django-13023",
+  "kind": "run",
+  "inputs": {
+    "label": "model_fields.test_decimalfield"
+  },
+  "goal": "Run the entire requested module serially with verbosity 2. Return a JSON object mapping every dotted test ID to ok, FAIL or skipped. No collection errors or unrelated tests.",
+  "guide": "分开记录模型与表单测试；使用 tests/runtests.py --parallel=1 -v 2",
+  "image": "sha256:cbcb3c6f1fd0bf874a815eb623193740af868e64b4fda2eb7ce1883e1206f4c3",
+  "tag": "docker.1ms.run/swebench/sweb.eval.x86_64.django_1776_django-13023",
+  "base": "f83b44075dafa429d59e8755aa47e15577cc49f9",
+  "task": "DecimalField.to_python() raises TypeError on dict values.\nDescription\n\t\nA call to DecimalField.to_python() with a dictionary as the value parameter produces TypeError instead of ValidationError. This is a problem, for example, when you try to save a model object, and a decimal field got set to a dictionary by mistake. The TypeError exception that comes back makes it hard to track the problem to the field if the object has a lot of fields.\nI am proposing a patch to fix it:\n​https://github.com/django/django/pull/13023\n",
+  "candidate_task": "django__django-13023",
+  "source": "django_test_runner__b01_django_test_run",
+  "source_tasks": [
+    "django__django-11603",
+    "django__django-13741",
+    "django__django-15280",
+    "django__django-16145",
+    "django__django-16333",
+    "django__django-16901"
+  ],
+  "asset": "django_test_runner.py",
+  "origin": "iter3-b09-dev20-deepseek-original-django-django-13023",
+  "message_index": 1,
+  "trace_sha": "8916941b991e086b6b87bd85347a62de262b305c7cc8b0f45cd84460b32605d6",
+  "C": "515c24e27d501e76346b72496b4ac8c2baea9413c9c78b988b404fb8f3291dde",
+  "D": "b18bb1ceb0632c63f8fbd887c7fc2566f339eef1a88ad75cbff2747b10eaedab",
+  "cut": "before first request",
+  "order": [
+    "A",
+    "C",
+    "B",
+    "D"
+  ]
+}

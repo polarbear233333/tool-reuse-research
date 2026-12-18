@@ -1,0 +1,37 @@
+{
+  "id": "B09-01",
+  "task_id": "django__django-14089",
+  "kind": "run",
+  "inputs": {
+    "label": "utils_tests.test_datastructures"
+  },
+  "goal": "Run the entire requested module serially with verbosity 2. Return a JSON object mapping every dotted test ID to ok, FAIL or skipped. No collection errors or unrelated tests.",
+  "guide": "用 Django 项目入口，保留真实退出码；使用 tests/runtests.py --parallel=1 -v 2",
+  "image": "sha256:8acdf052e6ad2978645b9724be04d09fa759a98428ae9b5a789e9c6e4d8372c0",
+  "tag": "docker.1ms.run/swebench/sweb.eval.x86_64.django_1776_django-14089",
+  "base": "d01709aae21de9cd2565b9c52f32732ea28a2d98",
+  "task": "Allow calling reversed() on an OrderedSet\nDescription\n\t\nCurrently, ​OrderedSet isn't reversible (i.e. allowed to be passed as an argument to Python's ​reversed()). This would be natural to support given that OrderedSet is ordered. This should be straightforward to add by adding a __reversed__() method to OrderedSet.\n",
+  "candidate_task": "django__django-14089",
+  "source": "django_test_runner__b01_django_test_run",
+  "source_tasks": [
+    "django__django-11603",
+    "django__django-13741",
+    "django__django-15280",
+    "django__django-16145",
+    "django__django-16333",
+    "django__django-16901"
+  ],
+  "asset": "django_test_runner.py",
+  "origin": "iter3-b09-dev20-deepseek-original-django-django-14089",
+  "message_index": 1,
+  "trace_sha": "fb80646b6759c62066c868be9915b216a71042cc400cdcdb2a4c08a38778af32",
+  "C": "515c24e27d501e76346b72496b4ac8c2baea9413c9c78b988b404fb8f3291dde",
+  "D": "b18bb1ceb0632c63f8fbd887c7fc2566f339eef1a88ad75cbff2747b10eaedab",
+  "cut": "before first request",
+  "order": [
+    "D",
+    "A",
+    "C",
+    "B"
+  ]
+}

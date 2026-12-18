@@ -1,0 +1,38 @@
+{
+  "id": "B09-04",
+  "task_id": "django__django-16527",
+  "kind": "discover",
+  "inputs": {
+    "module": "admin_views.tests",
+    "pattern": "save_as_new"
+  },
+  "goal": "Find all directly declared test_ methods matching the substring in the given module and run all matches serially at verbosity 2. Do not infer permission coverage. Return a JSON object mapping every dotted test ID to ok, FAIL or skipped.",
+  "guide": "核实名字和类，运行全部匹配，区分是否覆盖权限；使用 tests/runtests.py --parallel=1 -v 2",
+  "image": "sha256:53bc8d6c86cf2387eeea115aa16f98840c22911c5e24eaa42a061ebeccd19331",
+  "tag": "docker.1ms.run/swebench/sweb.eval.x86_64.django_1776_django-16527",
+  "base": "bd366ca2aeffa869b7dbc0b0aa01caea75e6dc31",
+  "task": "\"show_save_as_new\" in admin can add without this permission\nDescription\n\t \n\t\t(last modified by Mariusz Felisiak)\n\t \nAt \"django/contrib/admin/templatetags/admin_modify.py\" file, line 102, I think you must put one more verification for this tag: \"and has_add_permission\", because \"save_as_new\" is a add modification.\nI rewrite this for my project:\n\t\t\t\"show_save_as_new\": not is_popup\n\t\t\tand has_add_permission # This line that I put!!!\n\t\t\tand has_change_permission\n\t\t\tand change\n\t\t\tand save_as,\n",
+  "candidate_task": "django__django-16527",
+  "source": "django_test_runner__b01_django_test_discover",
+  "source_tasks": [
+    "django__django-11603",
+    "django__django-13741",
+    "django__django-15280",
+    "django__django-16145",
+    "django__django-16333",
+    "django__django-16901"
+  ],
+  "asset": "django_test_runner.py",
+  "origin": "iter3-b09-dev20-deepseek-original-django-django-16527",
+  "message_index": 1,
+  "trace_sha": "179f002486bd0698bc7c51e0e805a09d83e78edd10acb73f8ea8c017a4edf8a3",
+  "C": "c5320c54683a4f3ef78220b20ff0b2521a516dd7c0d8db55368afc204de8ec41",
+  "D": "c230fc6afdf6532870b6a5540f9a8174f99aec9683cd3eb552df9f843a6d7ff9",
+  "cut": "before first request",
+  "order": [
+    "B",
+    "D",
+    "A",
+    "C"
+  ]
+}
