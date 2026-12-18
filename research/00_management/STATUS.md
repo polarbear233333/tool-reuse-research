@@ -1,3 +1,7 @@
+## 无库需求优先｜[证据与反例](09_native_demand.md) · [共同操作表](batch_probe.csv)
+
+暂停扩展 Django 错标签。1/3/4 共用“多检查复现因异常中断”及同一 run + msg0，优先 offline sklearn-25102 R37、B09 sympy-19040 R10，保留 B06 sympy-19040 R12 缺失属性反例。无正式请求，Oracle 仍待授权。
+
 ## 当前执行依据：[Oracle 放行单](08_oracle_release_gate.md)
 
 工程就绪，未授权、未签发、正式请求0。调度、补跑与累计账已离线联调；人工历史时间未知，不摊销。下方为旧阶段快照。

@@ -1,3 +1,7 @@
+## 无库需求优先｜[证据与反例](09_native_demand.md) · [共同操作表](batch_probe.csv)
+
+暂停扩展 Django 错标签。1/3/4 共用“多检查复现因异常中断”及同一 run + msg0，优先 offline sklearn-25102 R37、B09 sympy-19040 R10，保留 B06 sympy-19040 R12 缺失属性反例。无正式请求，Oracle 仍待授权。
+
 ## 当前执行依据：[Oracle 放行单](08_oracle_release_gate.md)
 
 只准备16格，旧容量估算及摊销要求作废。中央情景64请求、26.73万 token；完整36次另估3218万，不启动。
