@@ -1,3 +1,10 @@
+# 研究收敛｜离线阶段
+[19 数据核对](19_reconciliation.md) · [20 机会排序](20_opportunity.md) · [21 最小方案](21_minimal.md) · [22 四方审核](22_agent_audit.md)
+
+3890条差异中3187条补定位，含全部79条；703条仅留事件。6053项原文同字段可对齐。建议只做适配前契约筛选及反馈修订。两题八分支仅提案，尚未放行；无正式API，保留集隔离。下文为历史记录，新口径优先。
+
+1 按 bridge_local.csv 抽查改版过程、2967个缺包事件；2 对703条保留未知、按可见原子核实重复验证与验收；3 依据21交新旧契约、拒用反例和开销；4 对3的冻结实现与最近工作做原文对照，重点检验固定规则能否同效。各自在自己目录更新 STATUS、版本哈希、明细与负例。管理侧按 source_id+msg0 去重，未交新稿不算终审。
+
 # 历史实证阶段｜2026-12-20 · 已完成本轮管理复核
 [中文总览](overview.html) · [清单](12_dataset_protocol.md) · [统计](13_statistical_protocol.md) · [Oracle](14_oracle_interpretation.md) · [功效](15_sample_size.md) · [四方审核](16_agent_review.md) · [综合](17_research_synthesis.md) · [方案](18_next_method.md)
 
