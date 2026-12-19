@@ -1,3 +1,7 @@
+## 2026-12-20 [Oracle 局部实验完成](10_oracle_results.md)
+
+16/16 原跑完成，78 请求、385842 Token，补跑0；操作达标15/16。停止调度，等待新安排。以下旧阶段授权状态已失效。
+
 ## 无库需求优先｜[证据与反例](09_native_demand.md) · [共同操作表](batch_probe.csv)
 
 暂停扩展 Django 错标签。1/3/4 共用“多检查复现因异常中断”及同一 run + msg0，优先 offline sklearn-25102 R37、B09 sympy-19040 R10，保留 B06 sympy-19040 R12 缺失属性反例。无正式请求，Oracle 仍待授权。
