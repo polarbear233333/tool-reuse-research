@@ -37,3 +37,16 @@ for k in ['correct','tokens','api','seconds']:
  boot=sorted(sum(vals[i] for i in d)/60 for d in draws)
  print(k,*[round(t,4) for t in (st.mean(vals),st.median(vals),boot[249],boot[9749])])
 
+
+q=[r for r in x.values() if r['family']=='scheme3_offline_rerun_20261207']
+assert len(q)==540 and {r['task_id'] for r in q}==set(tasks)
+for k in ['ok','tokens','api','wall']:
+ vals=[]
+ for task in tasks:
+  cells=[r for r in q if r['task_id']==task]
+  base,=[float(r[k]) for r in cells if r['arm']=='none']
+  arms=[float(r[k]) for r in cells if r['arm']!='none']
+  assert len(arms)==8
+  vals.append(st.mean(arms)-base)
+ boot=sorted(sum(vals[i] for i in d)/60 for d in draws)
+ print('offline',k,*[round(t,4) for t in (st.mean(vals),st.median(vals),boot[249],boot[9749])])

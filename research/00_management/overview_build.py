@@ -8,9 +8,9 @@ h="""<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport c
 <header><small>研究管理 · 2026-12-20 · 历史数据分析</small><h1>脚本复用能否降低弱模型的使用成本？</h1><p>严格验收下，每次成功的 Token 成本以 D 最低。仅忽略 JSON 围栏后，B 最低。没有证据表明脚本已经稳定降低整题成本。</p><a href="#oracle">切换验收口径</a><a href="#inventory">查看样本</a><a href="#methods">方法与依据</a></header>
 <main>
 <article><h2>01 · 轨迹与脚本</h2><b>18,242 条技术有效轨迹 · 240 个题号</b><p>5,534 条有相似代码候选。无库 1,832 条中有 670 条。相似可能来自必要重测，不能直接折算节省。</p><a href="inventory_summary.csv">清单</a><a href="identity_sample.csv">150 条抽查</a></article>
-<article><h2>02 · 行为模式</h2><b>8,936 条可定位曝光的有效轨迹</b><p>33,594 个关联调用中 28,329 个在单方法规则下无法判定。展示与遵循必须分开。</p><a href="historical_slice.py">复算</a><a href="16_agent_review.md">审核</a></article>
+<article><h2>02 · 行为模式</h2><b>8,936 条可定位曝光的有效轨迹</b><p>33,594 个关联调用中 28,329 个在单方法规则下无法判定。展示与遵循必须分开。20 条新增跳过原因线索仅来自一道题。</p><a href="historical_slice.py">复算</a><a href="16_agent_review.md">审核</a></article>
 <article><h2>03 · 经验分配</h2><b>182 份清单 · 6,312 条字段要求</b><p>2,402 条仍未定类。已核对模拟查询分支，不能把同名入口或同一代码包当成独立能力。</p><a href="peer_check.py">抽样程序</a><a href="18_next_method.md">设计</a></article>
-<article><h2>04 · 相关工作</h2><b>66 个文献编号 · 初审快照</b><p>已有工作覆盖成本改写及脚本与说明协同优化，仍需比较未采用和再次核验的成本。未做全量复现。</p><a href="https://arxiv.org/abs/2610.34679">AT-AT</a><a href="https://arxiv.org/abs/2606.09421">成本改写</a><a href="17_research_synthesis.md">对照表</a></article>
+<article><h2>04 · 相关工作</h2><b>66 个文献编号 · 20 篇重点</b><p>已有工作覆盖成本改写及脚本与说明协同优化，仍需比较未采用和再次核验的成本。未做全量复现。</p><a href="https://arxiv.org/abs/2610.34679">AT-AT</a><a href="https://arxiv.org/abs/2606.09421">成本改写</a><a href="17_research_synthesis.md">对照表</a></article>
 </main>
 <section id="oracle"><h2>Oracle · 4 个场景 × 4 组 × 3 轮</h2><p>48 次运行，共 1,040,463 Token、232 请求、545.99 秒。失败成本保留在分子；统计不含人工和准备开销。</p>
 <div id="modes"></div><div class="scroll"><table><thead><tr><th>组别</th><th>通过</th><th>Token / 成功</th><th>请求</th><th>秒</th><th>未缓存输入</th></tr></thead><tbody id="cost"></tbody></table></div>
@@ -18,8 +18,8 @@ h="""<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport c
 <details><summary>逐分支证据 · 选择场景</summary><select id="filter" aria-label="场景"><option value="">全部</option><option>01</option><option>02</option><option>04</option><option>06</option></select><div class="scroll"><table><thead><tr><th>场景组</th><th>轮次</th><th>严格</th><th>调用</th><th>核验重复</th><th>Token</th><th>请求</th><th>秒</th><th>事件 SHA 前12位</th></tr></thead><tbody id="runs"></tbody></table></div></details>
 <a href="repeat48.csv">路径与摘要</a><a href="oracle_axes.csv">三轴结果</a><a href="14_oracle_interpretation.md">解释</a></section>
 <section id="inventory"><h2>历史样本 · 不是独立任务数</h2><div class="scroll"><table><thead><tr><th>目录</th><th>轨迹路径</th><th>身份已核</th><th>题号</th><th>网络未知</th></tr></thead><tbody id="inv"></tbody></table></div><p>身份可核仍含试跑和失败。早期身份未知归档隔离，保留集不参与。题号跨目录重复，不按行相加。</p></section>
-<section id="methods"><h2>接下来先验证什么</h2><p>同一事实下比较原生、最短指导、可执行脚本和组合，再独立测试短证据回包。尚未授权任何新增运行。</p>LINKS</section>
-<footer>公开版内嵌脱敏统计；本地单文件可交互。外部证据链接指向公开仓库。受限原始事件在服务器按批次、attempt 和摘要复核。</footer>
+<section id="methods"><h2>接下来先验证什么</h2><p>断网60题有库平均多52.1万Token；另一组在线短卡组合省26.3万Token，但少通过5次。不同实验不能相减。同一事实下比较原生、最短指导、可执行脚本和组合，再独立测试短证据回包。尚未授权任何新增运行。</p>LINKS</section>
+<footer>原始证据定位：服务器 research/00_management/runs/oracle_b09_v1（第2、3轮加_r2、_r3）/attempts，按分支表物理编号与哈希复核。整题由 inventory_local.csv 的 source_id 连接。公开版内嵌脱敏统计；本地单文件可交互。外部证据链接指向公开仓库。受限原始事件在服务器按批次、attempt 和摘要复核。</footer>
 <script>
 const data=DATA,rows=ROWS,inventory=INV;
 const el=id=>document.getElementById(id), line=arr=>'<tr>'+arr.map(v=>'<td>'+v+'</td>').join('')+'</tr>';

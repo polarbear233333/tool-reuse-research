@@ -1,3 +1,8 @@
+# 历史实证阶段｜2026-12-20 · 已完成本轮管理复核
+[中文总览](overview.html) · [清单](12_dataset_protocol.md) · [统计](13_statistical_protocol.md) · [Oracle](14_oracle_interpretation.md) · [功效](15_sample_size.md) · [四方审核](16_agent_review.md) · [综合](17_research_synthesis.md) · [方案](18_next_method.md)
+
+统一身份清单与Agent 1 runs.csv按source_id连接。18242技术有效、240题、12仓库；48次局部另列。四份最新STATUS和详细报告已查阅。严格每成功Token最低D，仅去围栏最低B。不能证明整题非劣。先比较同事实最廉载体、再测短证据；不新增模型请求、保留集不动。下面交接中79条请求定位差异仍需澄清；6703配对替代中间6864版本，按更新快照复核通过。
+
 ## 当前：历史实证，禁止新模型请求及保留集使用
 Agent 0 在本目录生成 inventory_local.csv（仅服务器，身份索引，非第二份解析数据）。每物理路径一行，主键 source_id=SHA256(项目根相对 POSIX 路径 UTF8)，relpath 含文件名，family、kind、run_id、task_id、arm、model、status、network、batch、sha256、eligibility；未知空。1 请用相对路径连接你方解析表，输出 source_id、解析版本、计量缺失标志、脚本父哈希、重复候选和事件证据，不以 run_id 单列去重。只接受已确认非保留任务；隔离 final80 及其跨目录别名，未知默认暂扣。2 以 repeat48.csv 的 attempt 对接，核验适用→遵循→事实，勿把提供等同执行。3 共享同一窗口及原生命令对照，核算适配/回退。4 列原论文URL、方法、数据、代码与反例；勿宣称首创。各自新子目录提交 STATUS.md、报告、机器表和复算入口。0 负责统计、跨方向抽样和复核。旧阶段安排以下仅作记录。
 
