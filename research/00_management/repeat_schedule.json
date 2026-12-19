@@ -1,0 +1,41 @@
+{
+  "seed": 247061053555664,
+  "order": {
+    "2": [
+      "local4-B09-02-C",
+      "local4-B09-01-D",
+      "local4-B09-06-B",
+      "local4-B09-04-C",
+      "local4-B09-02-A",
+      "local4-B09-06-D",
+      "local4-B09-04-B",
+      "local4-B09-02-D",
+      "local4-B09-04-A",
+      "local4-B09-01-C",
+      "local4-B09-04-D",
+      "local4-B09-06-C",
+      "local4-B09-01-B",
+      "local4-B09-06-A",
+      "local4-B09-02-B",
+      "local4-B09-01-A"
+    ],
+    "3": [
+      "local4-B09-02-D",
+      "local4-B09-04-B",
+      "local4-B09-01-A",
+      "local4-B09-06-D",
+      "local4-B09-04-C",
+      "local4-B09-06-A",
+      "local4-B09-02-B",
+      "local4-B09-01-D",
+      "local4-B09-06-C",
+      "local4-B09-01-B",
+      "local4-B09-02-C",
+      "local4-B09-04-A",
+      "local4-B09-01-C",
+      "local4-B09-06-B",
+      "local4-B09-02-A",
+      "local4-B09-04-D"
+    ]
+  }
+}
