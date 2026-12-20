@@ -1,0 +1,66 @@
+[
+  {
+    "case_id": "toy-db",
+    "goal": "Group the supplied rows by key and report the sum in sorted key order.",
+    "visible_inputs": {
+      "data": [
+        [
+          "x",
+          2
+        ],
+        [
+          "y",
+          3
+        ],
+        [
+          "x",
+          6
+        ]
+      ]
+    },
+    "operation": "query",
+    "guidance": "Use a temporary table, then aggregate by key."
+  },
+  {
+    "case_id": "toy-args",
+    "goal": "Report items lengths for all calls to send(items, *, flag=False) in order.",
+    "visible_inputs": {
+      "data": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kwargs": {}
+        },
+        {
+          "args": [],
+          "kwargs": {
+            "items": [
+              1
+            ],
+            "flag": true
+          }
+        }
+      ]
+    },
+    "operation": "mock",
+    "guidance": "Bind each call using the callable signature."
+  },
+  {
+    "case_id": "toy-checks",
+    "goal": "Check each JSON string independently. Report index strings and observed or error status in order.",
+    "visible_inputs": {
+      "data": [
+        "{\"a\":1}",
+        "invalid",
+        "[4,5]"
+      ]
+    },
+    "operation": "checks",
+    "guidance": "Continue after invalid JSON and keep per-item status."
+  }
+]

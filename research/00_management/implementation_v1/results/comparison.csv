@@ -1,0 +1,6 @@
+case,full_bytes,compact_bytes,native_bytes,strict_equal,inventory_normalized,component_ok,compact_ok,af_same,triggered,d_ms,e_ms
+RC01,1160,309,221,False,True,True,True,False,True,1022.83,1064.11
+RC02,742,122,24,True,True,True,True,True,False,925.85,941.65
+RC03,1246,346,205,True,True,True,False,False,True,1123.43,1045.28
+RC04,1918,489,161,True,True,False,False,True,False,1123.92,1084.46
+RC05,877,264,156,True,True,False,False,False,True,1457.98,1379.65

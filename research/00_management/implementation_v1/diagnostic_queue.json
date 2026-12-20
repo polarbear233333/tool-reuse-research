@@ -1,0 +1,434 @@
+[
+ {
+  "case_id": "RC05",
+  "rep": 1,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 1,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 1,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 1,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 1,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 1,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 1,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 1,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 1,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 1,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 1,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 1,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 1,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 1,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 1,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 1,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 1,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 1,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 2,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 2,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 2,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 2,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 2,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 2,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 2,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 2,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 2,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 2,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 2,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 2,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 2,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 2,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 2,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 2,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 2,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 2,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 3,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 3,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 3,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 3,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 3,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 3,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 3,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 3,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 3,
+  "arm": "D",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 3,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 3,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 3,
+  "arm": "E",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 3,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 3,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 3,
+  "arm": "F",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC05",
+  "rep": 3,
+  "arm": "B",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC01",
+  "rep": 3,
+  "arm": "C",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ },
+ {
+  "case_id": "RC03",
+  "rep": 3,
+  "arm": "A",
+  "attempt": 1,
+  "status": "diagnostic_only",
+  "authorized": false
+ }
+]

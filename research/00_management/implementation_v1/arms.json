@@ -1,0 +1,20 @@
+{
+  "A": {},
+  "B": {
+    "guide": true
+  },
+  "C": {
+    "legacy": true
+  },
+  "D": {
+    "oracle": true
+  },
+  "E": {
+    "oracle": true,
+    "compact": true
+  },
+  "F": {
+    "trigger": true,
+    "compact": true
+  }
+}
