@@ -1,52 +1,477 @@
-<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>脚本复用 · 组会</title><style>body{background:#edf2f7;color:#19334a;max-width:1120px;margin:auto;font:17px/1.7 system-ui}section,header{background:white;padding:2.3vw;margin:18px;border-radius:16px;overflow:auto}header{background:#123452;color:white}h1{font-size:26px;line-height:1.35}h2{font-size:20px}strong{color:#00bca8}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}td,th{text-align:right;padding:7px;border-bottom:1px solid #dee8ef}th{background:#eaf3f4}td:first-child,th:first-child{text-align:left}.r{display:grid;grid-template-columns:155px 1fr 100px;align-items:center;gap:12px;font-size:15px}b{text-align:right}@media print{section{break-before:page}body{background:white}}</style><header>脚本复用研究 · 开发集与历史实证<h1>传统方案在 53 / 60 题上更耗 Token</h1>每题平均 +52.12 万 Token　·　+8.81 轮　·　+54.57 秒<br>结论限于断网对照。观察到的解决率差不足以证明非劣。</header><section><h1>第一轮快照：脚本比单给指导更省，但未稳定超过原生</h1>
-<p>15 个不同开发任务，各组各一次。45 分支合计 5,292,349 Token、408 请求。按原始分配含失败，不选最好一次。计量采用真实响应；严格完成与过程判定为当前审核快照。</p>
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>脚本复用 · 组会</title><style>body{background:#edf2f7;color:#19334a;max-width:1120px;margin:auto;font:17px/1.7 system-ui}section,header{background:white;padding:2.3vw;margin:18px;border-radius:16px;overflow:auto}header{background:#123452;color:white}h1{font-size:26px;line-height:1.35}h2{font-size:20px}strong{color:#00bca8}table{border-collapse:collapse;font-size:14px;width:100%;white-space:nowrap}td,th{text-align:right;padding:7px;border-bottom:1px solid #dee8ef}th{background:#eaf3f4}td:first-child,th:first-child{text-align:left}.r{display:grid;grid-template-columns:155px 1fr 100px;align-items:center;gap:12px;font-size:15px}b{text-align:right}@media print{section{break-before:page}body{background:white}}</style><header>脚本复用研究 · 开发集与历史实证<h1>脚本提前取得事实，但未稳定节省全程成本</h1>局部 15 题 × 3 组 × 3 次：脚本组比原生平均多 35,281 Token，少 3.37 秒，两个区间均跨零。<br>另：历史断网对照 53/60 题增加 Token，任务平均增加 52.12 万。</header><section><h1>组会结论：脚本更早给出事实，但没有稳定降低全程成本</h1>
+<p><strong>传统方案</strong>：断网 60 题中 53 题平均增加 Token，双侧符号检验 p=7.67×10⁻¹⁰。删除最大 6 条轨迹所在任务后仍为 48/54。解决率差 −1.875 个百分点，95% 区间 −6.875 至 +2.5，不能证明非劣。</p>
+<p><strong>新局部实验</strong>：C 相对 A 平均多 35,281 Token，仅 4/15 题下降。去掉最大绝对差题 M17087 后均差反转为 −7,167；排除全部直接采用上游答案的 3 题后为 −9,815，仍只有 3/12 题下降。C 相对 B 平均少 31,609，任务中位差仅 −653；轮次间 8/15 题方向变化。指导组表现不稳，不宜只用它作基准。</p>
+<p><strong>机制线索</strong>：同题同轮三组都有完整证据的 38 个组合（不是 38 道题）：</p>
 <table>
 <thead>
 <tr>
 <th>组</th>
-<th style="text-align: right;">均 Token</th>
-<th style="text-align: right;">均请求</th>
-<th style="text-align: right;">均秒</th>
-<th style="text-align: right;">严格完成</th>
-<th style="text-align: right;">放宽语义</th>
-<th style="text-align: right;">实际执行脚本</th>
+<th style="text-align: right;">截至事实均 Token</th>
+<th style="text-align: right;">之后均 Token</th>
+<th style="text-align: right;">之后中位 Token</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>A 原生</td>
-<td style="text-align: right;">101987</td>
-<td style="text-align: right;">8.00</td>
-<td style="text-align: right;">38.16</td>
-<td style="text-align: right;">11/15</td>
-<td style="text-align: right;">15/15</td>
-<td style="text-align: right;">—</td>
+<td>A</td>
+<td style="text-align: right;">39300</td>
+<td style="text-align: right;">67737</td>
+<td style="text-align: right;">17208</td>
 </tr>
 <tr>
-<td>B 简短指导</td>
-<td style="text-align: right;">163526</td>
-<td style="text-align: right;">11.07</td>
-<td style="text-align: right;">48.94</td>
-<td style="text-align: right;">9/15</td>
-<td style="text-align: right;">13/15</td>
-<td style="text-align: right;">—</td>
+<td>B</td>
+<td style="text-align: right;">43023</td>
+<td style="text-align: right;">104533</td>
+<td style="text-align: right;">20913</td>
 </tr>
 <tr>
-<td>C 指导加脚本</td>
-<td style="text-align: right;">87310</td>
-<td style="text-align: right;">8.13</td>
-<td style="text-align: right;">31.43</td>
-<td style="text-align: right;">11/15</td>
-<td style="text-align: right;">15/15</td>
-<td style="text-align: right;">13/15</td>
+<td>C</td>
+<td style="text-align: right;">14725</td>
+<td style="text-align: right;">129587</td>
+<td style="text-align: right;">18921</td>
 </tr>
 </tbody>
 </table>
-<p><strong>C 相对 B</strong>：11/15 题 Token 更少，均差 −76,216，95% 任务 Bootstrap [−143,366, −21,021]；中位差 −6,168，双侧符号 p=0.118。平均请求 −2.93，平均耗时 −17.50 秒。均值区间与符号检验回答不同问题，不能声称多数任务必然获益。</p>
-<p><strong>C 相对 A</strong>：仅 6/15 题更少，均差 −14,677 [−108,377, +61,798]，中位差 +9,465。去掉绝对差最大题 M17087 后变成 +18,874。均请求 +0.13，均时 −6.72 秒。严格完成数相同不等于已证明质量非劣。</p>
-<p><strong>任务类型是后续要验证的线索</strong>：非单测 9 题 C 相对 B 全部降低，均差 −134,259；单测 6 题仅 2 题降低，均差 +10,849。相对 A 则分别只有 5/9、1/6 降低。此分层不是额外独立样本；测试集中于同一框架。不能将失败的短运行算成成功节约。</p>
-<p>5 道手工组件题、10 道历史脚本题中 C−B 分别平均 −91,663、−68,493，任务难度未对齐，不能说明哪种来源更好。两道 B 直接采用上游修改的题按协议保留；排除这两题全部分支的敏感性均差 C−B 为 −53,679。实际补跑另账，不用于择优。</p>
-<p>推荐组会表述：传统系统存在明确的资源膨胀；预绑定脚本在部分操作可提前获得事实，能否节省整段成本还受到验证和退出行为影响。这里没有测自动检索、触发或整题修复。</p></section><section><h1>先拿到事实，却没有先结束</h1>RC01 · ORM 初始化 · 仅第一轮 · 三组均严格通过。蓝色：首次完整证据前（含该轮），橙色：后续。<div class="r" style="grid-template-columns:95px 1fr 245px"><span>A · 第14轮</span><div style="display:flex;height:24px"><i style="width:31.483333333333334%;background:#3a69ad"></i><i style="width:5.1809259259259255%;background:#da8b28"></i></div><b>170,010 + 27,977 = 197,987</b></div><div class="r" style="grid-template-columns:95px 1fr 245px"><span>B · 第9轮</span><div style="display:flex;height:24px"><i style="width:16.223148148148148%;background:#3a69ad"></i><i style="width:81.78185185185185%;background:#da8b28"></i></div><b>87,605 + 441,622 = 529,227</b></div><div class="r" style="grid-template-columns:95px 1fr 245px"><span>C · 第7轮</span><div style="display:flex;height:24px"><i style="width:11.759444444444444%;background:#3a69ad"></i><i style="width:71.13666666666667%;background:#da8b28"></i></div><b>63,501 + 384,138 = 447,639</b></div><p>C 在第 7 轮获得事实，之后继续检查排序、读取详情并再次执行。通用模板中的提交要求也会带来额外工作。不能用这一次重复推断总体收益。</p></section><section><h1>执行脚本后，模型是否及时结束？</h1><p>蓝色为截至首个完整证据轮的累计 Token，橙色为其后开销（含回答）。显示已执行且定位到证据的 C 组，按后续消耗取前八；用于排查长轨迹，不能视为可节省量。</p><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC01 C2</span><div style="display:flex;height:16px"><i style="width:1.8182061884688332%;background:#3a69ad"></i><i style="width:89.86527089909502%;background:#da8b28"></i></div><b>8,139 + 402,272</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC01 C1</span><div style="display:flex;height:16px"><i style="width:14.185761294257201%;background:#3a69ad"></i><i style="width:85.8142387057428%;background:#da8b28"></i></div><b>63,501 + 384,138</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC05 C1</span><div style="display:flex;height:16px"><i style="width:2.074439447858654%;background:#3a69ad"></i><i style="width:55.733079557411216%;background:#da8b28"></i></div><b>9,286 + 249,483</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>M15277 C1</span><div style="display:flex;height:16px"><i style="width:5.355431497255601%;background:#3a69ad"></i><i style="width:23.09874698138455%;background:#da8b28"></i></div><b>23,973 + 103,399</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>F11477 C1</span><div style="display:flex;height:16px"><i style="width:1.7978773073838519%;background:#3a69ad"></i><i style="width:22.57198322755613%;background:#da8b28"></i></div><b>8,048 + 101,041</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC05 C2</span><div style="display:flex;height:16px"><i style="width:3.0379390535677184%;background:#3a69ad"></i><i style="width:20.782818297780132%;background:#da8b28"></i></div><b>13,599 + 93,032</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>F14787 C1</span><div style="display:flex;height:16px"><i style="width:1.0684949255985292%;background:#3a69ad"></i><i style="width:20.031766669124003%;background:#da8b28"></i></div><b>4,783 + 89,670</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>M15277 C2</span><div style="display:flex;height:16px"><i style="width:1.1131737851259609%;background:#3a69ad"></i><i style="width:16.546815625984333%;background:#da8b28"></i></div><b>4,983 + 74,070</b></div></section><section><h2>同题同轮 · 总 Token</h2><p>已配齐的重复取均值；蓝 A 原生，橙 B 指导，绿 C 指导加脚本。右侧按 A / B / C 列数值。</p><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F11477 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:21.75%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:35.73%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:21.65%"></i></div><b>93,317 / 153,306 / 92,888</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F14787 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:5.49%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:18.21%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:15.59%"></i></div><b>23,542 / 78,128 / 66,881</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M15277 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:52.13%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:50.73%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:24.06%"></i></div><b>223,638 / 217,656 / 103,212</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M17087 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:64.35%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:53.59%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:14.00%"></i></div><b>276,060 / 229,919 / 60,046</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC01 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:47.12%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:78.99%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:100.00%"></i></div><b>202,167 / 338,902 / 429,025</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC02 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:9.83%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:15.20%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:5.46%"></i></div><b>42,164 / 65,212 / 23,424</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC03 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:57.39%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:80.18%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:12.29%"></i></div><b>246,198 / 343,984 / 52,729</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC04 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:1.73%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:1.56%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:1.53%"></i></div><b>7,412 / 6,713 / 6,548</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC05 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:14.92%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:43.69%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:42.58%"></i></div><b>64,005 / 187,422 / 182,700</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>T13809 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:2.04%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:1.92%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:9.69%"></i></div><b>8,774 / 8,244 / 41,589</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11138 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:2.06%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:5.72%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:2.37%"></i></div><b>8,842 / 24,534 / 10,174</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11141 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:2.64%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:2.11%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:4.06%"></i></div><b>11,334 / 9,071 / 17,400</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11276 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:1.19%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:4.01%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:3.34%"></i></div><b>5,106 / 17,199 / 14,349</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11333 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:2.35%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:2.05%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:2.75%"></i></div><b>10,080 / 8,799 / 11,778</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11532 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:1.89%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:2.76%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:5.15%"></i></div><b>8,088 / 11,860 / 22,086</b></div><h2>同题同轮 · 请求数</h2><p>已配齐的重复取均值；蓝 A 原生，橙 B 指导，绿 C 指导加脚本。右侧按 A / B / C 列数值。</p><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F11477 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:45.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:55.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:47.50%"></i></div><b>9.0 / 11.0 / 9.5</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F14787 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:30.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:40.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:40.00%"></i></div><b>6.0 / 8.0 / 8.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M15277 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:80.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:82.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:55.00%"></i></div><b>16.0 / 16.5 / 11.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M17087 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:75.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:77.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:40.00%"></i></div><b>15.0 / 15.5 / 8.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC01 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:70.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:85.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:100.00%"></i></div><b>14.0 / 17.0 / 20.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC02 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:30.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:45.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:25.00%"></i></div><b>6.0 / 9.0 / 5.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC03 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:57.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:70.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:32.50%"></i></div><b>11.5 / 14.0 / 6.5</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC04 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:15.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:12.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:12.50%"></i></div><b>3.0 / 2.5 / 2.5</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC05 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:37.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:75.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:67.50%"></i></div><b>7.5 / 15.0 / 13.5</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>T13809 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:17.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:17.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:40.00%"></i></div><b>3.5 / 3.5 / 8.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11138 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:20.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:27.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:20.00%"></i></div><b>4.0 / 5.5 / 4.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11141 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:22.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:17.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:27.50%"></i></div><b>4.5 / 3.5 / 5.5</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11276 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:12.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:25.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:25.00%"></i></div><b>2.5 / 5.0 / 5.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11333 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:20.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:17.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:20.00%"></i></div><b>4.0 / 3.5 / 4.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11532 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:15.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:22.50%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:30.00%"></i></div><b>3.0 / 4.5 / 6.0</b></div><h2>同题同轮 · 端到端秒</h2><p>已配齐的重复取均值；蓝 A 原生，橙 B 指导，绿 C 指导加脚本。右侧按 A / B / C 列数值。</p><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F11477 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:31.15%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:36.34%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:30.56%"></i></div><b>43.3 / 50.5 / 42.5</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F14787 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:12.26%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:19.10%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:28.66%"></i></div><b>17.0 / 26.6 / 39.8</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M15277 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:48.36%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:45.22%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:25.22%"></i></div><b>67.2 / 62.9 / 35.1</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M17087 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:50.32%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:62.56%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:48.62%"></i></div><b>70.0 / 87.0 / 67.6</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC01 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:52.52%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:65.57%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:70.69%"></i></div><b>73.0 / 91.2 / 98.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC02 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:20.49%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:27.36%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:8.49%"></i></div><b>28.5 / 38.0 / 11.8</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC03 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:72.30%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:100.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:14.81%"></i></div><b>100.5 / 139.0 / 20.6</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC04 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:5.32%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:4.75%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:3.92%"></i></div><b>7.4 / 6.6 / 5.4</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC05 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:31.72%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:41.61%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:39.55%"></i></div><b>44.1 / 57.8 / 55.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>T13809 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:5.26%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:4.25%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:19.86%"></i></div><b>7.3 / 5.9 / 27.6</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11138 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:7.04%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:9.72%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:4.69%"></i></div><b>9.8 / 13.5 / 6.5</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11141 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:8.61%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:7.39%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:7.38%"></i></div><b>12.0 / 10.3 / 10.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11276 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:4.66%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:9.08%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:7.26%"></i></div><b>6.5 / 12.6 / 10.1</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11333 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:6.81%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:6.46%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:6.18%"></i></div><b>9.5 / 9.0 / 8.6</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11532 ×2</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:6.05%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:7.74%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:9.02%"></i></div><b>8.4 / 10.8 / 12.5</b></div></section><section><h1>断网实验：53/60 题平均增加 Token</h1>
+<p>C 全部 45 次中 42 次调用，36 次首证据轮脚本命中，30 次重复取证。首个完整证据后占 C 总 Token 的 88.79%，含必要回答、验证与模板诱发操作，不能全部计为可节省量。共同证据子集为描述性敏感性分析，不是随机化的成功子样本。</p>
+<p><strong>下一步</strong>：先检验相同脚本、相同事实下，明确的操作结束提示与目标字段投影能否减少重复验证。对照原生一步命令，保持联网和 PR 条件。不要先扩大脚本库。本次只是局部操作，不能推断整题解决率、自动触发能力或强模型生成质量。</p></section><section><h1>三轮汇总 · 15 个开发任务，135 次正式原跑</h1>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>运行数</th>
+<th>平均 Token</th>
+<th>均请求</th>
+<th>均秒</th>
+<th>严格完成</th>
+<th>语义匹配</th>
+<th>脚本调用</th>
+<th>首证据轮命中</th>
+<th>重复取证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>45</td>
+<td>93,419.16</td>
+<td>7.67</td>
+<td>34.62</td>
+<td>33</td>
+<td>43</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+</tr>
+<tr>
+<td>B</td>
+<td>45</td>
+<td>160,309.87</td>
+<td>10.20</td>
+<td>50.39</td>
+<td>28</td>
+<td>40</td>
+<td>0</td>
+<td>0</td>
+<td>17</td>
+</tr>
+<tr>
+<td>C</td>
+<td>45</td>
+<td>128,700.58</td>
+<td>8.24</td>
+<td>31.25</td>
+<td>34</td>
+<td>43</td>
+<td>42</td>
+<td>36</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>每组45次。A原生，B简短指导，C同指导加可选预绑定脚本。组均值包括失败和未调用；语义匹配不保证过程合规。</p>
+<table>
+<thead>
+<tr>
+<th>比较</th>
+<th>Token 均差 [95% CI]</th>
+<th>请求差</th>
+<th>秒差</th>
+<th>严格完成率差</th>
+<th>Token 下降题</th>
+<th>符号 p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-A</td>
+<td>66,890.71 [4,337.95, 152,972.48]</td>
+<td>2.53 [0.64, 4.96]</td>
+<td>15.76 [3.95, 29.99]</td>
+<td>-0.11 [-0.40, 0.16]</td>
+<td>3</td>
+<td>0.03516</td>
+</tr>
+<tr>
+<td>C-A</td>
+<td>35,281.42 [-33,423.37, 133,634.45]</td>
+<td>0.58 [-0.78, 1.82]</td>
+<td>-3.37 [-16.40, 6.11]</td>
+<td>0.02 [-0.24, 0.27]</td>
+<td>4</td>
+<td>0.11847</td>
+</tr>
+<tr>
+<td>C-B</td>
+<td>-31,609.29 [-129,154.80, 75,356.06]</td>
+<td>-1.96 [-4.20, 0.09]</td>
+<td>-19.14 [-37.05, -3.55]</td>
+<td>0.13 [-0.07, 0.33]</td>
+<td>8</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2>与任务类型的关系</h2>
+<table>
+<thead>
+<tr>
+<th>分层</th>
+<th>题数</th>
+<th>C−B Token</th>
+<th>C−A Token</th>
+<th>C−B 降低题数</th>
+<th>C−B 中位差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整体</td>
+<td>15</td>
+<td>-31,609.29 [-129,154.80, 75,356.06]</td>
+<td>35,281.42 [-33,423.37, 133,634.45]</td>
+<td>8</td>
+<td>-652.667</td>
+</tr>
+<tr>
+<td>人工</td>
+<td>5</td>
+<td>-146,263.13 [-321,586.80, -7,877.27]</td>
+<td>-45,264.53 [-140,634.40, 35,891.27]</td>
+<td>3</td>
+<td>-77537.667</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>10</td>
+<td>25,717.63 [-78,979.97, 160,805.83]</td>
+<td>75,554.40 [8,368.52, 202,786.12]</td>
+<td>5</td>
+<td>1544.833</td>
+</tr>
+<tr>
+<td>单测</td>
+<td>6</td>
+<td>8,835.94 [650.61, 21,261.89]</td>
+<td>13,016.61 [7,059.94, 22,538.11]</td>
+<td>2</td>
+<td>4716.5</td>
+</tr>
+<tr>
+<td>非单测</td>
+<td>9</td>
+<td>-58,572.78 [-213,029.02, 120,289.55]</td>
+<td>50,124.63 [-66,918.52, 213,122.49]</td>
+<td>6</td>
+<td>-47950.667</td>
+</tr>
+</tbody>
+</table>
+<p>分来源和分操作有重叠，不能相加。数据来自已见开发题，含 12 题 Django，6 题为不同任务上的同类单测。不能把 15 个任务解释为 15 种通用能力。</p>
+<h2>人工来源</h2>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>运行数</th>
+<th>平均 Token</th>
+<th>均请求</th>
+<th>均秒</th>
+<th>严格完成</th>
+<th>语义匹配</th>
+<th>脚本调用</th>
+<th>首证据轮命中</th>
+<th>重复取证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>15</td>
+<td>165,045.53</td>
+<td>10.07</td>
+<td>57.81</td>
+<td>9</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>B</td>
+<td>15</td>
+<td>266,044.13</td>
+<td>13.20</td>
+<td>76.15</td>
+<td>12</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr>
+<td>C</td>
+<td>15</td>
+<td>119,781.00</td>
+<td>8.93</td>
+<td>36.15</td>
+<td>15</td>
+<td>15</td>
+<td>14</td>
+<td>14</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<h2>历史来源</h2>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>运行数</th>
+<th>平均 Token</th>
+<th>均请求</th>
+<th>均秒</th>
+<th>严格完成</th>
+<th>语义匹配</th>
+<th>脚本调用</th>
+<th>首证据轮命中</th>
+<th>重复取证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>30</td>
+<td>57,605.97</td>
+<td>6.47</td>
+<td>23.03</td>
+<td>24</td>
+<td>30</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+</tr>
+<tr>
+<td>B</td>
+<td>30</td>
+<td>107,442.73</td>
+<td>8.70</td>
+<td>37.50</td>
+<td>16</td>
+<td>27</td>
+<td>0</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr>
+<td>C</td>
+<td>30</td>
+<td>133,160.37</td>
+<td>7.90</td>
+<td>28.80</td>
+<td>19</td>
+<td>28</td>
+<td>28</td>
+<td>22</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<h2>逐题三轮 Token（按 1 / 2 / 3 顺序）</h2>
+<table>
+<thead>
+<tr>
+<th>题</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>C−B均差</th>
+<th>完成A/B/C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F11477</td>
+<td>74658 / 111976 / 120264</td>
+<td>248625 / 57986 / 77620</td>
+<td>109089 / 76688 / 165371</td>
+<td>-11028</td>
+<td>3/2/0</td>
+</tr>
+<tr>
+<td>F14787</td>
+<td>22525 / 24560 / 45375</td>
+<td>132916 / 23340 / 188533</td>
+<td>94453 / 39309 / 67175</td>
+<td>-47951</td>
+<td>2/3/2</td>
+</tr>
+<tr>
+<td>M15277</td>
+<td>347754 / 99522 / 74703</td>
+<td>315631 / 119682 / 888615</td>
+<td>127372 / 79053 / 306502</td>
+<td>-270334</td>
+<td>3/0/1</td>
+</tr>
+<tr>
+<td>M17087</td>
+<td>521337 / 30783 / 98028</td>
+<td>420715 / 39123 / 478550</td>
+<td>36954 / 83137 / 2418715</td>
+<td>533473</td>
+<td>3/0/1</td>
+</tr>
+<tr>
+<td>RC01</td>
+<td>197987 / 206347 / 735026</td>
+<td>529227 / 148576 / 192343</td>
+<td>447639 / 410411 / 67589</td>
+<td>18498</td>
+<td>2/3/3</td>
+</tr>
+<tr>
+<td>RC02</td>
+<td>43515 / 40814 / 137649</td>
+<td>40302 / 90123 / 233494</td>
+<td>34134 / 12715 / 84457</td>
+<td>-77538</td>
+<td>3/3/3</td>
+</tr>
+<tr>
+<td>RC03</td>
+<td>197523 / 294872 / 408626</td>
+<td>373584 / 314385 / 158522</td>
+<td>68686 / 36772 / 152839</td>
+<td>-196065</td>
+<td>1/2/3</td>
+</tr>
+<tr>
+<td>RC04</td>
+<td>7839 / 6984 / 5211</td>
+<td>8889 / 4537 / 6945</td>
+<td>4886 / 8211 / 9008</td>
+<td>578</td>
+<td>3/3/3</td>
+</tr>
+<tr>
+<td>RC05</td>
+<td>73741 / 54269 / 65280</td>
+<td>320426 / 54418 / 1514891</td>
+<td>258769 / 106631 / 93968</td>
+<td>-476789</td>
+<td>0/1/3</td>
+</tr>
+<tr>
+<td>T13809</td>
+<td>11309 / 6238 / 14489</td>
+<td>6541 / 9946 / 8338</td>
+<td>63522 / 19656 / 55926</td>
+<td>38093</td>
+<td>3/1/2</td>
+</tr>
+<tr>
+<td>U11138</td>
+<td>11566 / 6119 / 10471</td>
+<td>10316 / 38752 / 7166</td>
+<td>7704 / 12643 / 33929</td>
+<td>-653</td>
+<td>2/3/3</td>
+</tr>
+<tr>
+<td>U11141</td>
+<td>7098 / 15570 / 5689</td>
+<td>8169 / 9973 / 17814</td>
+<td>9508 / 25292 / 12383</td>
+<td>3742</td>
+<td>3/0/3</td>
+</tr>
+<tr>
+<td>U11276</td>
+<td>3669 / 6543 / 6253</td>
+<td>18869 / 15529 / 10594</td>
+<td>17825 / 10873 / 9958</td>
+<td>-2112</td>
+<td>2/2/3</td>
+</tr>
+<tr>
+<td>U11333</td>
+<td>5675 / 14484 / 9294</td>
+<td>11873 / 5725 / 15341</td>
+<td>15140 / 8415 / 26456</td>
+<td>5691</td>
+<td>2/2/2</td>
+</tr>
+<tr>
+<td>U11532</td>
+<td>3609 / 12566 / 6052</td>
+<td>6809 / 16910 / 13281</td>
+<td>13971 / 30202 / 17590</td>
+<td>8254</td>
+<td>1/3/2</td>
+</tr>
+</tbody>
+</table>
+<h2>长轨迹和样本选择敏感性</h2>
+<table>
+<thead>
+<tr>
+<th>比较</th>
+<th>最大绝对差题</th>
+<th>去掉该题均差</th>
+<th>双方成功题数</th>
+<th>限双方成功均差</th>
+<th>反转题数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B-A</td>
+<td>RC05</td>
+<td>31277</td>
+<td>11</td>
+<td>46806</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C-A</td>
+<td>M17087</td>
+<td>-7167</td>
+<td>13</td>
+<td>-6478</td>
+<td>7</td>
+</tr>
+<tr>
+<td>C-B</td>
+<td>M17087</td>
+<td>-71972</td>
+<td>11</td>
+<td>-17763</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>双方成功仅同题同轮成功对，按题先平均，存在选择偏差。反转指同题不同轮中正负差均出现。主分析按题平均三次后有放回抽取 15 题 5000 次，百分位区间，符号检验双侧去零，多指标探索性，非质量非劣验证。</p></section><section><h1>先拿到事实，却没有先结束</h1>RC01 · ORM 初始化 · 仅第一轮 · 三组均严格通过。蓝色：首次完整证据前（含该轮），橙色：后续。<div class="r" style="grid-template-columns:95px 1fr 245px"><span>A · 第14轮</span><div style="display:flex;height:24px"><i style="width:31.483333333333334%;background:#3a69ad"></i><i style="width:5.1809259259259255%;background:#da8b28"></i></div><b>170,010 + 27,977 = 197,987</b></div><div class="r" style="grid-template-columns:95px 1fr 245px"><span>B · 第9轮</span><div style="display:flex;height:24px"><i style="width:16.223148148148148%;background:#3a69ad"></i><i style="width:81.78185185185185%;background:#da8b28"></i></div><b>87,605 + 441,622 = 529,227</b></div><div class="r" style="grid-template-columns:95px 1fr 245px"><span>C · 第7轮</span><div style="display:flex;height:24px"><i style="width:11.759444444444444%;background:#3a69ad"></i><i style="width:71.13666666666667%;background:#da8b28"></i></div><b>63,501 + 384,138 = 447,639</b></div><p>C 在第 7 轮获得事实，之后继续检查排序、读取详情并再次执行。通用模板中的提交要求也会带来额外工作。不能用这一次重复推断总体收益。</p></section><section><h1>执行脚本后，模型是否及时结束？</h1><p>蓝色为截至首个完整证据轮的累计 Token，橙色为其后开销（含回答）。显示已执行且定位到证据的 C 组，按后续消耗取前八；用于排查长轨迹，不能视为可节省量。</p><div class="r" style="grid-template-columns:120px 1fr 190px"><span>M17087 C3</span><div style="display:flex;height:16px"><i style="width:0.37656358851704314%;background:#3a69ad"></i><i style="width:99.62343641148296%;background:#da8b28"></i></div><b>9,108 + 2,409,607</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC01 C2</span><div style="display:flex;height:16px"><i style="width:0.336500993296027%;background:#3a69ad"></i><i style="width:16.6316411813711%;background:#da8b28"></i></div><b>8,139 + 402,272</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC01 C1</span><div style="display:flex;height:16px"><i style="width:2.625402331403245%;background:#3a69ad"></i><i style="width:15.881904234273158%;background:#da8b28"></i></div><b>63,501 + 384,138</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>M15277 C3</span><div style="display:flex;height:16px"><i style="width:0.6210322423270208%;background:#3a69ad"></i><i style="width:12.05106843923323%;background:#da8b28"></i></div><b>15,021 + 291,481</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC05 C1</span><div style="display:flex;height:16px"><i style="width:0.383922868134526%;background:#3a69ad"></i><i style="width:10.314691892182418%;background:#da8b28"></i></div><b>9,286 + 249,483</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>F11477 C3</span><div style="display:flex;height:16px"><i style="width:1.1715725085427593%;background:#3a69ad"></i><i style="width:5.665570354506421%;background:#da8b28"></i></div><b>28,337 + 137,034</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>RC03 C3</span><div style="display:flex;height:16px"><i style="width:1.5512782613908624%;background:#3a69ad"></i><i style="width:4.767738241173515%;background:#da8b28"></i></div><b>37,521 + 115,318</b></div><div class="r" style="grid-template-columns:120px 1fr 190px"><span>M15277 C1</span><div style="display:flex;height:16px"><i style="width:0.9911461251118879%;background:#3a69ad"></i><i style="width:4.274955916674763%;background:#da8b28"></i></div><b>23,973 + 103,399</b></div></section><section><h2>同题同轮 · 总 Token</h2><p>已配齐的重复取均值；蓝 A 原生，橙 B 指导，绿 C 指导加脚本。右侧按 A / B / C 列数值。</p><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F11477 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:12.09%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:15.13%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:13.83%"></i></div><b>102,299 / 128,077 / 117,049</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F14787 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:3.64%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:13.58%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:7.91%"></i></div><b>30,820 / 114,930 / 66,979</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M15277 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:20.56%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:52.15%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:20.20%"></i></div><b>173,993 / 441,309 / 170,976</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M17087 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:25.61%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:36.96%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:100.00%"></i></div><b>216,716 / 312,796 / 846,269</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC01 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:44.88%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:34.27%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:36.46%"></i></div><b>379,787 / 290,049 / 308,546</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC02 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:8.74%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:14.33%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:5.17%"></i></div><b>73,993 / 121,306 / 43,769</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC03 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:35.49%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:33.34%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:10.17%"></i></div><b>300,340 / 282,164 / 86,099</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC04 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:0.79%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:0.80%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:0.87%"></i></div><b>6,678 / 6,790 / 7,368</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC05 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:7.61%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:74.43%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:18.09%"></i></div><b>64,430 / 629,912 / 153,123</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>T13809 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:1.26%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:0.98%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:5.48%"></i></div><b>10,679 / 8,275 / 46,368</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11138 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:1.11%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:2.21%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:2.14%"></i></div><b>9,385 / 18,745 / 18,092</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11141 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:1.12%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:1.42%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:1.86%"></i></div><b>9,452 / 11,985 / 15,728</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11276 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:0.65%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:1.77%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:1.52%"></i></div><b>5,488 / 14,997 / 12,885</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11333 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:1.16%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:1.30%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:1.97%"></i></div><b>9,818 / 10,980 / 16,670</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11532 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:0.88%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:1.46%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:2.43%"></i></div><b>7,409 / 12,333 / 20,588</b></div><h2>同题同轮 · 请求数</h2><p>已配齐的重复取均值；蓝 A 原生，橙 B 指导，绿 C 指导加脚本。右侧按 A / B / C 列数值。</p><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F11477 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:39.44%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:43.66%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:43.66%"></i></div><b>9.3 / 10.3 / 10.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F14787 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:26.76%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:40.85%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:35.21%"></i></div><b>6.3 / 9.7 / 8.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M15277 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:59.15%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:94.37%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:56.34%"></i></div><b>14.0 / 22.3 / 13.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M17087 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:56.34%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:78.87%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:53.52%"></i></div><b>13.3 / 18.7 / 12.7</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC01 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:80.28%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:69.01%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:67.61%"></i></div><b>19.0 / 16.3 / 16.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC02 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:30.99%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:42.25%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:25.35%"></i></div><b>7.3 / 10.0 / 6.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC03 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:56.34%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:56.34%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:32.39%"></i></div><b>13.3 / 13.3 / 7.7</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC04 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:11.27%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:11.27%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:11.27%"></i></div><b>2.7 / 2.7 / 2.7</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC05 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:33.80%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:100.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:52.11%"></i></div><b>8.0 / 23.7 / 12.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>T13809 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:16.90%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:15.49%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:36.62%"></i></div><b>4.0 / 3.7 / 8.7</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11138 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:16.90%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:19.72%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:22.54%"></i></div><b>4.0 / 4.7 / 5.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11141 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:16.90%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:16.90%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:21.13%"></i></div><b>4.0 / 4.0 / 5.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11276 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:11.27%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:19.72%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:19.72%"></i></div><b>2.7 / 4.7 / 4.7</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11333 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:16.90%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:18.31%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:21.13%"></i></div><b>4.0 / 4.3 / 5.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11532 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:12.68%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:19.72%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:23.94%"></i></div><b>3.0 / 4.7 / 5.7</b></div><h2>同题同轮 · 端到端秒</h2><p>已配齐的重复取均值；蓝 A 原生，橙 B 指导，绿 C 指导加脚本。右侧按 A / B / C 列数值。</p><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F11477 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:32.62%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:32.88%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:34.89%"></i></div><b>43.3 / 43.6 / 46.3</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>F14787 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:15.28%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:34.46%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:28.64%"></i></div><b>20.3 / 45.7 / 38.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M15277 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:40.69%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:100.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:33.80%"></i></div><b>54.0 / 132.7 / 44.9</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>M17087 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:45.64%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:70.19%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:59.69%"></i></div><b>60.6 / 93.1 / 79.2</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC01 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:69.97%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:61.00%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:57.29%"></i></div><b>92.8 / 80.9 / 76.0</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC02 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:30.95%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:46.77%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:15.25%"></i></div><b>41.1 / 62.1 / 20.2</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC03 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:78.69%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:87.25%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:21.02%"></i></div><b>104.4 / 115.8 / 27.9</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC04 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:6.05%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:4.86%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:5.17%"></i></div><b>8.0 / 6.4 / 6.9</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>RC05 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:32.15%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:87.08%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:37.45%"></i></div><b>42.7 / 115.5 / 49.7</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>T13809 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:5.83%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:5.92%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:19.46%"></i></div><b>7.7 / 7.9 / 25.8</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11138 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:8.54%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:8.13%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:10.07%"></i></div><b>11.3 / 10.8 / 13.4</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11141 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:7.75%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:7.83%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:7.21%"></i></div><b>10.3 / 10.4 / 9.6</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11276 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:4.89%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:8.79%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:7.08%"></i></div><b>6.5 / 11.7 / 9.4</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11333 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:6.80%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:6.63%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:7.21%"></i></div><b>9.0 / 8.8 / 9.6</b></div><div class="r" style="grid-template-columns:130px 1fr 255px;margin:8px 0"><span>U11532 ×3</span><div><i style="display:block;margin:2px 0;height:7px;background:#3a69ad;width:5.53%"></i><i style="display:block;margin:2px 0;height:7px;background:#da8b28;width:7.79%"></i><i style="display:block;margin:2px 0;height:7px;background:#147e79;width:9.01%"></i></div><b>7.3 / 10.3 / 12.0</b></div></section><section><h1>断网实验：53/60 题平均增加 Token</h1>
 <p>先按题平均八种有库配置，再减同题无库。增加 88.3%，下降 11.7%，持平 0.0%。解决率从 78.33% 到 76.46%。未证明质量非劣。</p>
 <table>
 <thead>
@@ -335,13 +760,8 @@
 </tr>
 </tbody>
 </table>
-<p>C、D 仅 9/24 真正执行，无一次改写入口。双方严格通过的配对中 C 比 B 8/8 更耗 Token，D 比 B 仅 1/8 更低。成功配对有选择偏差。严格 41/48，7 个失败有 5 个涉及围栏。场景 06 三轮均 A</p><h2>旧 Oracle 平均 Token</h2><div class="r"><span>A</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:69.69%"></i></div><b>20908</b></div><div class="r"><span>B</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:57.09%"></i></div><b>17126</b></div><div class="r"><span>C</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:87.24%"></i></div><b>26171</b></div><div class="r"><span>D</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:75.00%"></i></div><b>22500</b></div></section><section><h1>对组会可作出的判断</h1>
-<ol>
-<li>在断网 60 题上，传统有库方案的额外消耗具有普遍性。移除最大 Token 轨迹所在的 6 题后，仍有 48/54 题增加，平均增加 385,642。</li>
-<li>解决率差 −1.875 个百分点，95% 区间 −6.875 至 +2.5；不足以宣称保持能力。</li>
-<li>旧 Oracle 不能识别改写成本。新实验检验“同样指导上，额外提供现成可调用程序”的增量效果，按分配计入不用脚本和失败。局部成功不能外推到整题。</li>
-</ol></section><section><h1>新实验进度：91 / 135</h1>
-<p>15 个开发任务，三组各重复三次。已完成 91 次，共 8,141,347 Token、724 次请求，分支耗时累计 3167.2 秒。公开价估算 0.420–0.840 美元，非实扣。PR 信号待核 0 条。未完成场景不作横向结论。</p>
+<p>C、D 仅 9/24 真正执行，无一次改写入口。双方严格通过的配对中 C 比 B 8/8 更耗 Token，D 比 B 仅 1/8 更低。成功配对有选择偏差。严格 41/48，7 个失败有 5 个涉及围栏。场景 06 三轮均 A</p><h2>旧 Oracle 平均 Token</h2><div class="r"><span>A</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:69.69%"></i></div><b>20908</b></div><div class="r"><span>B</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:57.09%"></i></div><b>17126</b></div><div class="r"><span>C</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:87.24%"></i></div><b>26171</b></div><div class="r"><span>D</span><div style="background:#e8eff4"><i style="display:block;background:#147e79;height:16px;width:75.00%"></i></div><b>22500</b></div></section><section><h1>新实验进度：135 / 135</h1>
+<p>15 个开发任务，三组各重复三次。已完成 135 次，共 17,209,332 Token、1175 次请求，分支耗时累计 5231.6 秒。公开价估算 0.702–1.405 美元，非实扣。PR 信号待核 0 条。未完成场景不作横向结论。</p>
 <p>A 原生，B 加简短指导，C 在 B 上增加预绑定输入的可调用脚本，不强制使用。五个手工场景、十个历史强模型提取脚本场景；自动生成指原实现，选择与绑定由人完成。无人工改写源码组。测试运行六题是同一类能力，任务不同不代表机制独立。未使用 Oracle48 原题或保留集。</p>
 <table>
 <thead>
@@ -362,74 +782,74 @@
 <tr>
 <td>人工</td>
 <td>A</td>
-<td>10</td>
-<td>112389</td>
-<td>8.4</td>
-<td>50.7</td>
-<td>7</td>
+<td>15</td>
+<td>165046</td>
+<td>10.07</td>
+<td>57.8</td>
+<td>9</td>
 <td>0</td>
 <td>0</td>
-<td>3</td>
+<td>5</td>
 </tr>
 <tr>
 <td>人工</td>
 <td>B</td>
-<td>10</td>
-<td>188447</td>
-<td>11.5</td>
-<td>66.5</td>
-<td>8</td>
+<td>15</td>
+<td>266044</td>
+<td>13.2</td>
+<td>76.2</td>
+<td>12</td>
 <td>0</td>
 <td>0</td>
-<td>3</td>
+<td>7</td>
 </tr>
 <tr>
 <td>人工</td>
 <td>C</td>
-<td>10</td>
-<td>138885</td>
-<td>9.5</td>
-<td>38.2</td>
-<td>10</td>
-<td>10</td>
-<td>10</td>
-<td>4</td>
+<td>15</td>
+<td>119781</td>
+<td>8.93</td>
+<td>36.1</td>
+<td>15</td>
+<td>14</td>
+<td>14</td>
+<td>6</td>
 </tr>
 <tr>
 <td>历史</td>
 <td>A</td>
-<td>20</td>
-<td>66878</td>
-<td>6.75</td>
-<td>25.1</td>
-<td>14</td>
+<td>30</td>
+<td>57606</td>
+<td>6.47</td>
+<td>23.0</td>
+<td>24</td>
 <td>0</td>
 <td>0</td>
-<td>4</td>
+<td>6</td>
 </tr>
 <tr>
 <td>历史</td>
 <td>B</td>
-<td>21</td>
-<td>72656</td>
-<td>7.48</td>
-<td>28.1</td>
-<td>12</td>
+<td>30</td>
+<td>107443</td>
+<td>8.7</td>
+<td>37.5</td>
+<td>16</td>
 <td>0</td>
 <td>0</td>
-<td>7</td>
+<td>10</td>
 </tr>
 <tr>
 <td>历史</td>
 <td>C</td>
-<td>20</td>
-<td>44040</td>
-<td>6.9</td>
-<td>26.1</td>
-<td>12</td>
-<td>18</td>
-<td>15</td>
-<td>16</td>
+<td>30</td>
+<td>133160</td>
+<td>7.9</td>
+<td>28.8</td>
+<td>19</td>
+<td>28</td>
+<td>22</td>
+<td>24</td>
 </tr>
 </tbody>
 </table>
@@ -452,68 +872,68 @@
 <tr>
 <td>人工</td>
 <td>A</td>
-<td>10</td>
-<td>74320</td>
-<td>38069</td>
-<td>26664</td>
-<td>2</td>
-<td>10.5</td>
-<td>3</td>
+<td>15</td>
+<td>72109</td>
+<td>92936</td>
+<td>27258</td>
+<td>3.6</td>
+<td>20.9</td>
+<td>5</td>
 </tr>
 <tr>
 <td>人工</td>
 <td>B</td>
-<td>10</td>
-<td>69296</td>
-<td>119151</td>
-<td>59226</td>
-<td>5.2</td>
-<td>25.2</td>
-<td>3</td>
+<td>14</td>
+<td>63526</td>
+<td>113315</td>
+<td>62056</td>
+<td>5.1</td>
+<td>27.2</td>
+<td>7</td>
 </tr>
 <tr>
 <td>人工</td>
 <td>C</td>
-<td>10</td>
-<td>17167</td>
-<td>121719</td>
-<td>32938</td>
-<td>5.9</td>
-<td>27.4</td>
-<td>4</td>
+<td>15</td>
+<td>17358</td>
+<td>102423</td>
+<td>57859</td>
+<td>5.4</td>
+<td>25.0</td>
+<td>6</td>
 </tr>
 <tr>
 <td>历史</td>
 <td>A</td>
-<td>18</td>
-<td>19165</td>
-<td>54739</td>
-<td>6834</td>
-<td>3.4</td>
-<td>13.8</td>
-<td>4</td>
+<td>28</td>
+<td>18025</td>
+<td>43436</td>
+<td>6792</td>
+<td>3</td>
+<td>11.2</td>
+<td>6</td>
 </tr>
 <tr>
 <td>历史</td>
 <td>B</td>
-<td>18</td>
-<td>20092</td>
-<td>61582</td>
-<td>8294</td>
-<td>4.1</td>
-<td>12.9</td>
-<td>7</td>
+<td>26</td>
+<td>29207</td>
+<td>92218</td>
+<td>10232</td>
+<td>4.9</td>
+<td>22.9</td>
+<td>10</td>
 </tr>
 <tr>
 <td>历史</td>
 <td>C</td>
-<td>20</td>
-<td>10199</td>
-<td>33841</td>
-<td>14677</td>
-<td>3.7</td>
-<td>17.6</td>
-<td>16</td>
+<td>30</td>
+<td>12968</td>
+<td>120192</td>
+<td>15948</td>
+<td>4.3</td>
+<td>18.9</td>
+<td>24</td>
 </tr>
 </tbody>
 </table>
@@ -533,148 +953,148 @@
 <tbody>
 <tr>
 <td>F11477</td>
-<td>2</td>
-<td>93317</td>
-<td>153306</td>
-<td>92888</td>
-<td>-60417</td>
-<td>2/2/0</td>
+<td>3</td>
+<td>102299</td>
+<td>128077</td>
+<td>117049</td>
+<td>-11028</td>
+<td>3/2/0</td>
 </tr>
 <tr>
 <td>F14787</td>
-<td>2</td>
-<td>23542</td>
-<td>78128</td>
-<td>66881</td>
-<td>-11247</td>
-<td>1/2/1</td>
+<td>3</td>
+<td>30820</td>
+<td>114930</td>
+<td>66979</td>
+<td>-47951</td>
+<td>2/3/2</td>
 </tr>
 <tr>
 <td>M15277</td>
-<td>2</td>
-<td>223638</td>
-<td>217656</td>
-<td>103212</td>
-<td>-114444</td>
-<td>2/0/0</td>
+<td>3</td>
+<td>173993</td>
+<td>441309</td>
+<td>170976</td>
+<td>-270334</td>
+<td>3/0/1</td>
 </tr>
 <tr>
 <td>M17087</td>
-<td>2</td>
-<td>276060</td>
-<td>229919</td>
-<td>60046</td>
-<td>-169874</td>
-<td>2/0/1</td>
+<td>3</td>
+<td>216716</td>
+<td>312796</td>
+<td>846269</td>
+<td>533473</td>
+<td>3/0/1</td>
 </tr>
 <tr>
 <td>RC01</td>
-<td>2</td>
-<td>202167</td>
-<td>338902</td>
-<td>429025</td>
-<td>90124</td>
-<td>2/2/2</td>
+<td>3</td>
+<td>379787</td>
+<td>290049</td>
+<td>308546</td>
+<td>18498</td>
+<td>2/3/3</td>
 </tr>
 <tr>
 <td>RC02</td>
-<td>2</td>
-<td>42164</td>
-<td>65212</td>
-<td>23424</td>
-<td>-41788</td>
-<td>2/2/2</td>
+<td>3</td>
+<td>73993</td>
+<td>121306</td>
+<td>43769</td>
+<td>-77538</td>
+<td>3/3/3</td>
 </tr>
 <tr>
 <td>RC03</td>
-<td>2</td>
-<td>246198</td>
-<td>343984</td>
-<td>52729</td>
-<td>-291256</td>
-<td>1/1/2</td>
+<td>3</td>
+<td>300340</td>
+<td>282164</td>
+<td>86099</td>
+<td>-196065</td>
+<td>1/2/3</td>
 </tr>
 <tr>
 <td>RC04</td>
-<td>2</td>
-<td>7412</td>
-<td>6713</td>
-<td>6548</td>
-<td>-164</td>
-<td>2/2/2</td>
+<td>3</td>
+<td>6678</td>
+<td>6790</td>
+<td>7368</td>
+<td>578</td>
+<td>3/3/3</td>
 </tr>
 <tr>
 <td>RC05</td>
-<td>2</td>
-<td>64005</td>
-<td>187422</td>
-<td>182700</td>
-<td>-4722</td>
-<td>0/1/2</td>
+<td>3</td>
+<td>64430</td>
+<td>629912</td>
+<td>153123</td>
+<td>-476789</td>
+<td>0/1/3</td>
 </tr>
 <tr>
 <td>T13809</td>
-<td>2</td>
-<td>8774</td>
-<td>8244</td>
-<td>41589</td>
-<td>33346</td>
-<td>2/1/2</td>
+<td>3</td>
+<td>10679</td>
+<td>8275</td>
+<td>46368</td>
+<td>38093</td>
+<td>3/1/2</td>
 </tr>
 <tr>
 <td>U11138</td>
-<td>2</td>
-<td>8842</td>
-<td>24534</td>
-<td>10174</td>
-<td>-14360</td>
-<td>1/2/2</td>
+<td>3</td>
+<td>9385</td>
+<td>18745</td>
+<td>18092</td>
+<td>-653</td>
+<td>2/3/3</td>
 </tr>
 <tr>
 <td>U11141</td>
-<td>2</td>
-<td>11334</td>
-<td>9071</td>
-<td>17400</td>
-<td>8329</td>
-<td>2/0/2</td>
+<td>3</td>
+<td>9452</td>
+<td>11985</td>
+<td>15728</td>
+<td>3742</td>
+<td>3/0/3</td>
 </tr>
 <tr>
 <td>U11276</td>
-<td>2</td>
-<td>5106</td>
-<td>17199</td>
-<td>14349</td>
-<td>-2850</td>
-<td>1/2/2</td>
+<td>3</td>
+<td>5488</td>
+<td>14997</td>
+<td>12885</td>
+<td>-2112</td>
+<td>2/2/3</td>
 </tr>
 <tr>
 <td>U11333</td>
-<td>2</td>
-<td>10080</td>
-<td>8799</td>
-<td>11778</td>
-<td>2978</td>
-<td>1/1/1</td>
+<td>3</td>
+<td>9818</td>
+<td>10980</td>
+<td>16670</td>
+<td>5691</td>
+<td>2/2/2</td>
 </tr>
 <tr>
 <td>U11532</td>
-<td>2</td>
-<td>8088</td>
-<td>11860</td>
-<td>22086</td>
-<td>10227</td>
-<td>0/2/1</td>
+<td>3</td>
+<td>7409</td>
+<td>12333</td>
+<td>20588</td>
+<td>8254</td>
+<td>1/3/2</td>
 </tr>
 </tbody>
 </table>
 <h2>费用与判定边界</h2>
-<p>本批历史脚本只做统一调用包装，不据此声称直接自动生成。观察异常也可完成；真正应用参数、全部检查通过或还原成功不是 RC03–05 的目标。严格 JSON 外，放宽附加解释、额外字段、发现类列表映射及 RC05 输入回显的语义匹配为 85/91，仅诊断，不替换原分。未能自动定位完整事实需人工复核。</p>
-<p>计量来自响应 usage，缓存 7,075,573，非缓存 534,765，输出 531,009。首次事实后成本包含最终回答；不是可省量。RC05-C1 第3轮已有观察，累计 9,286；后续 249,483 含源码核对、验证及整题模板的空补丁提交动作，不能全归因于脚本。</p>
+<p>本批历史脚本只做统一调用包装，不据此声称直接自动生成。观察异常也可完成；真正应用参数、全部检查通过或还原成功不是 RC03–05 的目标。严格 JSON 外，放宽附加解释、额外字段、发现类列表映射及 RC05 输入回显的语义匹配为 126/135，仅诊断，不替换原分。未能自动定位完整事实需人工复核。</p>
+<p>计量来自响应 usage，缓存 15,361,259，非缓存 1,005,703，输出 842,370。首次事实后成本包含最终回答；不是可省量。RC05-C1 第3轮已有观察，累计 9,286；后续 249,483 含源码核对、验证及整题模板的空补丁提交动作，不能全归因于脚本。</p>
 <p>本轮按 S3-base-online-v1 B 的局部 Oracle 单槽运行，bridge 联网，允许搜索 PR，按命令与工具输出复核直接采用；容器计数非零不等于主动搜索。共同模板包含整题流程，可能诱发无关操作。前五次限首批，随后合并两批固定随机块。程序逐场景检查首请求哈希。历史脚本和人工组件所处任务不相同，不能直接比较来源优劣。</p>
 <h2>同题同轮差值（后组减前组）</h2>
 <p>仅纳入三组九次均结束的题，先平均三次再配对。区间是按题重抽5000次；少于两题不报区间。失败仍算资源。</p>
-<h2>已结束的完整轮次 · 2 轮，按 15 题等权</h2>
+<h2>已结束的完整轮次 · 3 轮，按 15 题等权</h2>
 <table>
 <thead>
 <tr>
@@ -693,151 +1113,151 @@
 <td>全部</td>
 <td>15</td>
 <td>B−A</td>
-<td>31,348.17 [7,706.31,57,898.58]</td>
-<td>1.63 [0.73,2.73]</td>
-<td>7.81 [3.02,13.72]</td>
-<td>-0.03 [-0.33,0.27]</td>
+<td>66,890.71 [4,337.95,152,972.48]</td>
+<td>2.53 [0.64,4.96]</td>
+<td>15.76 [3.95,29.99]</td>
+<td>-0.11 [-0.40,0.16]</td>
+<td>-0.07 [-0.18,0.04]</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>15</td>
+<td>C−A</td>
+<td>35,281.42 [-33,423.37,133,634.45]</td>
+<td>0.58 [-0.78,1.82]</td>
+<td>-3.37 [-16.40,6.11]</td>
+<td>0.02 [-0.24,0.27]</td>
+<td>0.00 [-0.13,0.13]</td>
+</tr>
+<tr>
+<td>全部</td>
+<td>15</td>
+<td>C−B</td>
+<td>-31,609.29 [-129,154.80,75,356.06]</td>
+<td>-1.96 [-4.20,0.09]</td>
+<td>-19.14 [-37.05,-3.55]</td>
+<td>0.13 [-0.07,0.33]</td>
+<td>0.07 [0.00,0.13]</td>
+</tr>
+<tr>
+<td>人工</td>
+<td>5</td>
+<td>B−A</td>
+<td>100,998.60 [-48,015.40,339,333.93]</td>
+<td>3.13 [-1.07,9.40]</td>
+<td>18.35 [-3.26,47.61]</td>
+<td>0.20 [0.07,0.33]</td>
+<td>-0.00 [-0.20,0.20]</td>
+</tr>
+<tr>
+<td>人工</td>
+<td>5</td>
+<td>C−A</td>
+<td>-45,264.53 [-140,634.40,35,891.27]</td>
+<td>-1.13 [-4.00,1.73]</td>
+<td>-21.66 [-50.31,-1.02]</td>
+<td>0.40 [0.07,0.73]</td>
+<td>0.13 [0.00,0.40]</td>
+</tr>
+<tr>
+<td>人工</td>
+<td>5</td>
+<td>C−B</td>
+<td>-146,263.13 [-321,586.80,-7,877.27]</td>
+<td>-4.27 [-8.00,-0.93]</td>
+<td>-40.01 [-69.85,-10.16]</td>
+<td>0.20 [0.00,0.47]</td>
+<td>0.13 [0.00,0.27]</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>10</td>
+<td>B−A</td>
+<td>49,836.77 [10,228.39,106,659.90]</td>
+<td>2.23 [0.80,4.00]</td>
+<td>14.47 [1.76,31.45]</td>
+<td>-0.27 [-0.63,0.10]</td>
 <td>-0.10 [-0.27,0.00]</td>
 </tr>
 <tr>
-<td>全部</td>
-<td>15</td>
-<td>C−A</td>
-<td>-6,393.07 [-63,394.70,47,508.79]</td>
-<td>0.47 [-1.50,2.37]</td>
-<td>-3.52 [-17.85,7.45]</td>
-<td>0.03 [-0.23,0.30]</td>
-<td>0.00 [-0.10,0.10]</td>
-</tr>
-<tr>
-<td>全部</td>
-<td>15</td>
-<td>C−B</td>
-<td>-37,741.23 [-89,385.77,4,245.15]</td>
-<td>-1.17 [-3.00,0.63]</td>
-<td>-11.33 [-29.67,1.49]</td>
-<td>0.07 [-0.20,0.30]</td>
-<td>0.10 [0.00,0.20]</td>
-</tr>
-<tr>
-<td>人工</td>
-<td>5</td>
-<td>B−A</td>
-<td>76,057.60 [28,497.20,123,618.00]</td>
-<td>3.10 [0.80,5.60]</td>
-<td>15.84 [5.42,28.61]</td>
-<td>0.10 [0.00,0.30]</td>
-<td>-0.10 [-0.30,0.00]</td>
-</tr>
-<tr>
-<td>人工</td>
-<td>5</td>
-<td>C−A</td>
-<td>26,496.30 [-96,090.10,142,792.70]</td>
-<td>1.10 [-2.50,4.70]</td>
-<td>-12.48 [-48.73,14.07]</td>
-<td>0.30 [0.00,0.70]</td>
-<td>0.10 [0.00,0.30]</td>
-</tr>
-<tr>
-<td>人工</td>
-<td>5</td>
-<td>C−B</td>
-<td>-49,561.30 [-176,642.10,45,683.60]</td>
-<td>-2.00 [-5.30,1.00]</td>
-<td>-28.32 [-74.88,1.81]</td>
-<td>0.20 [0.00,0.40]</td>
-<td>0.20 [0.00,0.40]</td>
-</tr>
-<tr>
-<td>历史</td>
-<td>10</td>
-<td>B−A</td>
-<td>8,993.45 [-8,926.63,27,640.25]</td>
-<td>0.90 [0.20,1.60]</td>
-<td>3.80 [0.23,7.96]</td>
-<td>-0.10 [-0.55,0.35]</td>
-<td>-0.10 [-0.30,0.00]</td>
-</tr>
-<tr>
 <td>历史</td>
 <td>10</td>
 <td>C−A</td>
-<td>-22,837.75 [-77,431.47,17,406.35]</td>
-<td>0.15 [-2.15,2.10]</td>
-<td>0.96 [-8.02,9.29]</td>
-<td>-0.10 [-0.45,0.20]</td>
-<td>-0.05 [-0.15,0.00]</td>
+<td>75,554.40 [8,368.52,202,786.12]</td>
+<td>1.43 [0.53,2.40]</td>
+<td>5.77 [0.50,11.61]</td>
+<td>-0.17 [-0.47,0.10]</td>
+<td>-0.07 [-0.20,0.00]</td>
 </tr>
 <tr>
 <td>历史</td>
 <td>10</td>
 <td>C−B</td>
-<td>-31,831.20 [-74,984.16,2,007.85]</td>
-<td>-0.75 [-3.00,1.25]</td>
-<td>-2.84 [-11.41,5.74]</td>
-<td>0.00 [-0.35,0.35]</td>
-<td>0.05 [0.00,0.15]</td>
+<td>25,717.63 [-78,979.97,160,805.83]</td>
+<td>-0.80 [-3.30,1.37]</td>
+<td>-8.70 [-28.03,4.00]</td>
+<td>0.10 [-0.17,0.37]</td>
+<td>0.03 [0.00,0.10]</td>
 </tr>
 <tr>
 <td>非单测</td>
 <td>9</td>
 <td>B−A</td>
-<td>49,193.28 [10,600.94,86,935.24]</td>
-<td>2.28 [1.00,3.83]</td>
-<td>12.06 [4.99,20.17]</td>
-<td>-0.11 [-0.44,0.22]</td>
-<td>-0.17 [-0.39,0.00]</td>
+<td>108,697.41 [5,138.69,244,616.70]</td>
+<td>3.74 [0.67,7.41]</td>
+<td>25.42 [6.99,45.99]</td>
+<td>-0.11 [-0.48,0.22]</td>
+<td>-0.11 [-0.30,0.07]</td>
 </tr>
 <tr>
 <td>非单测</td>
 <td>9</td>
 <td>C−A</td>
-<td>-17,894.28 [-105,205.26,70,911.60]</td>
-<td>-0.44 [-3.33,2.39]</td>
-<td>-8.33 [-29.88,9.24]</td>
-<td>-0.11 [-0.50,0.28]</td>
-<td>0.00 [-0.17,0.17]</td>
+<td>50,124.63 [-66,918.52,213,122.49]</td>
+<td>-0.44 [-2.22,1.30]</td>
+<td>-8.67 [-28.44,6.53]</td>
+<td>-0.04 [-0.44,0.37]</td>
+<td>0.00 [-0.22,0.22]</td>
 </tr>
 <tr>
 <td>非单测</td>
 <td>9</td>
 <td>C−B</td>
-<td>-67,087.56 [-140,525.85,-3,636.56]</td>
-<td>-2.72 [-5.00,-0.44]</td>
-<td>-20.39 [-47.14,-1.26]</td>
-<td>0.00 [-0.33,0.28]</td>
-<td>0.17 [0.00,0.33]</td>
+<td>-58,572.78 [-213,029.02,120,289.55]</td>
+<td>-4.19 [-6.81,-1.70]</td>
+<td>-34.10 [-57.29,-11.56]</td>
+<td>0.07 [-0.19,0.30]</td>
+<td>0.11 [0.00,0.22]</td>
 </tr>
 <tr>
 <td>排除直接采用题</td>
-<td>13</td>
+<td>12</td>
 <td>B−A</td>
-<td>30,226.65 [9,025.57,54,829.17]</td>
-<td>1.27 [0.50,2.00]</td>
-<td>6.65 [1.47,13.15]</td>
-<td>0.00 [-0.31,0.27]</td>
-<td>0.00 [0.00,0.00]</td>
+<td>35,961.42 [4,766.50,86,025.86]</td>
+<td>1.64 [0.56,3.17]</td>
+<td>11.91 [2.26,26.49]</td>
+<td>-0.11 [-0.42,0.17]</td>
+<td>-0.00 [-0.08,0.08]</td>
 </tr>
 <tr>
 <td>排除直接采用题</td>
-<td>13</td>
+<td>12</td>
 <td>C−A</td>
-<td>109.50 [-49,232.50,49,531.88]</td>
-<td>0.62 [-1.15,2.19]</td>
-<td>-4.71 [-20.54,7.87]</td>
-<td>0.00 [-0.27,0.23]</td>
-<td>0.04 [0.00,0.12]</td>
+<td>-9,815.31 [-51,505.19,16,224.35]</td>
+<td>0.67 [-0.83,1.94]</td>
+<td>-4.95 [-20.56,6.07]</td>
+<td>-0.03 [-0.28,0.22]</td>
+<td>0.06 [0.00,0.17]</td>
 </tr>
 <tr>
 <td>排除直接采用题</td>
-<td>13</td>
+<td>12</td>
 <td>C−B</td>
-<td>-30,117.15 [-84,530.21,10,341.60]</td>
-<td>-0.65 [-2.50,1.00]</td>
-<td>-11.36 [-32.19,2.98]</td>
-<td>0.00 [-0.27,0.27]</td>
-<td>0.04 [0.00,0.12]</td>
+<td>-45,776.72 [-103,626.15,-343.47]</td>
+<td>-0.97 [-3.14,0.97]</td>
+<td>-16.86 [-38.47,1.15]</td>
+<td>0.08 [-0.14,0.33]</td>
+<td>0.06 [0.00,0.14]</td>
 </tr>
 </tbody>
 </table>
@@ -854,13 +1274,13 @@
 <tbody>
 <tr>
 <td>C-A</td>
-<td>5</td>
-<td>27432</td>
+<td>7</td>
+<td>21983</td>
 </tr>
 <tr>
 <td>C-B</td>
-<td>6</td>
-<td>33426</td>
+<td>8</td>
+<td>69153</td>
 </tr>
 <tr>
 <td>来源</td>
@@ -871,6 +1291,66 @@
 <td>---</td>
 <td>---</td>
 <td>---</td>
+</tr>
+<tr>
+<td>人工</td>
+<td>B−A</td>
+<td>5</td>
+</tr>
+<tr>
+<td>人工</td>
+<td>C−A</td>
+<td>5</td>
+</tr>
+<tr>
+<td>人工</td>
+<td>C−B</td>
+<td>5</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>B−A</td>
+<td>10</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>C−A</td>
+<td>10</td>
+</tr>
+<tr>
+<td>历史</td>
+<td>C−B</td>
+<td>10</td>
+</tr>
+<tr>
+<td>历史非单测</td>
+<td>B−A</td>
+<td>4</td>
+</tr>
+<tr>
+<td>历史非单测</td>
+<td>C−A</td>
+<td>4</td>
+</tr>
+<tr>
+<td>历史非单测</td>
+<td>C−B</td>
+<td>4</td>
+</tr>
+<tr>
+<td>全部分配</td>
+<td>B−A</td>
+<td>15</td>
+</tr>
+<tr>
+<td>全部分配</td>
+<td>C−A</td>
+<td>15</td>
+</tr>
+<tr>
+<td>全部分配</td>
+<td>C−B</td>
+<td>15</td>
 </tr>
 </tbody>
 </table>
@@ -980,6 +1460,48 @@
 <td>0</td>
 </tr>
 <tr>
+<td>F11477</td>
+<td>A3</td>
+<td>120264</td>
+<td>10</td>
+<td>43.25</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+<td>37484</td>
+<td>82780</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F11477</td>
+<td>B3</td>
+<td>77620</td>
+<td>9</td>
+<td>29.86</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>36395</td>
+<td>41225</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F11477</td>
+<td>C3</td>
+<td>165371</td>
+<td>12</td>
+<td>53.921</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>28337</td>
+<td>137034</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
 <td>F14787</td>
 <td>A1</td>
 <td>22525</td>
@@ -1061,6 +1583,48 @@
 <td>5091</td>
 <td>34218</td>
 <td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>F14787</td>
+<td>A3</td>
+<td>45375</td>
+<td>7</td>
+<td>26.733</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+<td>26804</td>
+<td>18571</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F14787</td>
+<td>B3</td>
+<td>188533</td>
+<td>13</td>
+<td>84.074</td>
+<td>1</td>
+<td>0</td>
+<td>6</td>
+<td>36905</td>
+<td>151628</td>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>F14787</td>
+<td>C3</td>
+<td>67175</td>
+<td>9</td>
+<td>34.295</td>
+<td>1</td>
+<td>1</td>
+<td>7</td>
+<td>41939</td>
+<td>25236</td>
+<td>2</td>
 <td>1</td>
 </tr>
 <tr>
@@ -1148,6 +1712,48 @@
 <td>1</td>
 </tr>
 <tr>
+<td>M15277</td>
+<td>A3</td>
+<td>74703</td>
+<td>10</td>
+<td>27.535</td>
+<td>1</td>
+<td>0</td>
+<td>6</td>
+<td>32519</td>
+<td>42184</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M15277</td>
+<td>B3</td>
+<td>888615</td>
+<td>34</td>
+<td>272.339</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>41619</td>
+<td>846996</td>
+<td>27</td>
+<td>0</td>
+</tr>
+<tr>
+<td>M15277</td>
+<td>C3</td>
+<td>306502</td>
+<td>18</td>
+<td>64.445</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>15021</td>
+<td>291481</td>
+<td>14</td>
+<td>1</td>
+</tr>
+<tr>
 <td>M17087</td>
 <td>A1</td>
 <td>521337</td>
@@ -1229,6 +1835,48 @@
 <td>15876</td>
 <td>67261</td>
 <td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M17087</td>
+<td>A3</td>
+<td>98028</td>
+<td>10</td>
+<td>41.773</td>
+<td>1</td>
+<td>0</td>
+<td>5</td>
+<td>30521</td>
+<td>67507</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M17087</td>
+<td>B3</td>
+<td>478550</td>
+<td>25</td>
+<td>105.468</td>
+<td>0</td>
+<td>0</td>
+<td>17</td>
+<td>258366</td>
+<td>220184</td>
+<td>8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M17087</td>
+<td>C3</td>
+<td>2418715</td>
+<td>22</td>
+<td>102.423</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>9108</td>
+<td>2409607</td>
+<td>19</td>
 <td>1</td>
 </tr>
 <tr>
@@ -1316,6 +1964,48 @@
 <td>1</td>
 </tr>
 <tr>
+<td>RC01</td>
+<td>A3</td>
+<td>735026</td>
+<td>29</td>
+<td>132.516</td>
+<td>0</td>
+<td>0</td>
+<td>13</td>
+<td>183621</td>
+<td>551405</td>
+<td>16</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RC01</td>
+<td>B3</td>
+<td>192343</td>
+<td>15</td>
+<td>60.512</td>
+<td>1</td>
+<td>0</td>
+<td>8</td>
+<td>61202</td>
+<td>131141</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC01</td>
+<td>C3</td>
+<td>67589</td>
+<td>8</td>
+<td>31.524</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>9730</td>
+<td>57859</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
 <td>RC02</td>
 <td>A1</td>
 <td>43515</td>
@@ -1397,6 +2087,48 @@
 <td>7384</td>
 <td>5331</td>
 <td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RC02</td>
+<td>A3</td>
+<td>137649</td>
+<td>10</td>
+<td>66.228</td>
+<td>1</td>
+<td>0</td>
+<td>4</td>
+<td>25220</td>
+<td>112429</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC02</td>
+<td>B3</td>
+<td>233494</td>
+<td>12</td>
+<td>110.109</td>
+<td>1</td>
+<td>0</td>
+<td>4</td>
+<td>29646</td>
+<td>203848</td>
+<td>8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC02</td>
+<td>C3</td>
+<td>84457</td>
+<td>8</td>
+<td>37.115</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>22357</td>
+<td>62100</td>
+<td>4</td>
 <td>0</td>
 </tr>
 <tr>
@@ -1484,6 +2216,48 @@
 <td>0</td>
 </tr>
 <tr>
+<td>RC03</td>
+<td>A3</td>
+<td>408626</td>
+<td>17</td>
+<td>112.254</td>
+<td>0</td>
+<td>0</td>
+<td>7</td>
+<td>75222</td>
+<td>333404</td>
+<td>10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC03</td>
+<td>B3</td>
+<td>158522</td>
+<td>12</td>
+<td>69.278</td>
+<td>1</td>
+<td>0</td>
+<td>10</td>
+<td>103767</td>
+<td>54755</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC03</td>
+<td>C3</td>
+<td>152839</td>
+<td>10</td>
+<td>42.513</td>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+<td>37521</td>
+<td>115318</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
 <td>RC04</td>
 <td>A1</td>
 <td>7839</td>
@@ -1568,6 +2342,48 @@
 <td>0</td>
 </tr>
 <tr>
+<td>RC04</td>
+<td>A3</td>
+<td>5211</td>
+<td>2</td>
+<td>9.317</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2196</td>
+<td>3015</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RC04</td>
+<td>B3</td>
+<td>6945</td>
+<td>3</td>
+<td>6.121</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1786</td>
+<td>5159</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC04</td>
+<td>C3</td>
+<td>9008</td>
+<td>3</td>
+<td>9.711</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2201</td>
+<td>6807</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
 <td>RC05</td>
 <td>A1</td>
 <td>73741</td>
@@ -1649,6 +2465,48 @@
 <td>13599</td>
 <td>93032</td>
 <td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RC05</td>
+<td>A3</td>
+<td>65280</td>
+<td>9</td>
+<td>39.815</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+<td>52185</td>
+<td>13095</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RC05</td>
+<td>B3</td>
+<td>1514891</td>
+<td>41</td>
+<td>230.934</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>RC05</td>
+<td>C3</td>
+<td>93968</td>
+<td>10</td>
+<td>39.132</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>16899</td>
+<td>77069</td>
+<td>6</td>
 <td>1</td>
 </tr>
 <tr>
@@ -1737,6 +2595,20 @@
 </tr>
 <tr>
 <td>T13809</td>
+<td>A3</td>
+<td>14489</td>
+<td>5</td>
+<td>8.598</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>7515</td>
+<td>6974</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T13809</td>
 <td>B3</td>
 <td>8338</td>
 <td>4</td>
@@ -1746,6 +2618,20 @@
 <td>2</td>
 <td>3551</td>
 <td>4787</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>T13809</td>
+<td>C3</td>
+<td>55926</td>
+<td>10</td>
+<td>22.269</td>
+<td>0</td>
+<td>1</td>
+<td>8</td>
+<td>39263</td>
+<td>16663</td>
 <td>2</td>
 <td>1</td>
 </tr>
@@ -1834,6 +2720,48 @@
 <td>1</td>
 </tr>
 <tr>
+<td>U11138</td>
+<td>A3</td>
+<td>10471</td>
+<td>4</td>
+<td>14.43</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>7105</td>
+<td>3366</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11138</td>
+<td>B3</td>
+<td>7166</td>
+<td>3</td>
+<td>5.328</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>4392</td>
+<td>2774</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11138</td>
+<td>C3</td>
+<td>33929</td>
+<td>8</td>
+<td>27.032</td>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+<td>16288</td>
+<td>17641</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
 <td>U11141</td>
 <td>A1</td>
 <td>7098</td>
@@ -1915,6 +2843,48 @@
 <td>10977</td>
 <td>14315</td>
 <td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>U11141</td>
+<td>A3</td>
+<td>5689</td>
+<td>3</td>
+<td>6.881</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>3539</td>
+<td>2150</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11141</td>
+<td>B3</td>
+<td>17814</td>
+<td>5</td>
+<td>10.643</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>9069</td>
+<td>8745</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11141</td>
+<td>C3</td>
+<td>12383</td>
+<td>4</td>
+<td>8.18</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>4786</td>
+<td>7597</td>
+<td>2</td>
 <td>1</td>
 </tr>
 <tr>
@@ -2002,6 +2972,48 @@
 <td>1</td>
 </tr>
 <tr>
+<td>U11276</td>
+<td>A3</td>
+<td>6253</td>
+<td>3</td>
+<td>6.496</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>3831</td>
+<td>2422</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11276</td>
+<td>B3</td>
+<td>10594</td>
+<td>4</td>
+<td>9.729</td>
+<td>0</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11276</td>
+<td>C3</td>
+<td>9958</td>
+<td>4</td>
+<td>7.987</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+<td>6905</td>
+<td>3053</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
 <td>U11333</td>
 <td>A1</td>
 <td>5675</td>
@@ -2083,6 +3095,48 @@
 <td>4901</td>
 <td>3514</td>
 <td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>U11333</td>
+<td>A3</td>
+<td>9294</td>
+<td>4</td>
+<td>8.117</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>6614</td>
+<td>2680</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11333</td>
+<td>B3</td>
+<td>15341</td>
+<td>6</td>
+<td>8.435</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>4002</td>
+<td>11339</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>U11333</td>
+<td>C3</td>
+<td>26456</td>
+<td>7</td>
+<td>11.498</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>11222</td>
+<td>15234</td>
+<td>3</td>
 <td>1</td>
 </tr>
 <tr>
@@ -2169,8 +3223,50 @@
 <td>2</td>
 <td>1</td>
 </tr>
+<tr>
+<td>U11532</td>
+<td>A3</td>
+<td>6052</td>
+<td>3</td>
+<td>5.213</td>
+<td>1</td>
+<td>0</td>
+<td>2</td>
+<td>3791</td>
+<td>2261</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>U11532</td>
+<td>B3</td>
+<td>13281</td>
+<td>5</td>
+<td>9.496</td>
+<td>1</td>
+<td>0</td>
+<td>3</td>
+<td>6991</td>
+<td>6290</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>U11532</td>
+<td>C3</td>
+<td>17590</td>
+<td>5</td>
+<td>10.807</td>
+<td>1</td>
+<td>1</td>
+<td>4</td>
+<td>12188</td>
+<td>5402</td>
+<td>1</td>
+<td>1</td>
+</tr>
 </tbody>
 </table>
 <h2>审核与累计</h2>
 <p>M17087-B1 第5轮已取序列化结果；第19轮查看上游提交，第20轮采用同一修改，偏离局部目标。原始结果不替换。RC05-B1 同样直接采用上游修改；M17087-B2 工具超时，运行器归 infra，原跑资源照计、未交付算未完成，补跑单列。仅直接采用及协议内设施无效补跑，浏览不补。单测明确多进程模式不作单进程证据。</p>
-<p>已结束原跑 91、补跑 0，补跑 0 Token、0 请求、0.0 秒。累计 8,141,347 Token、724 请求、3167.2 秒，公开价估算 0.420–0.840 美元。未完分支不计入以上快照。</p></section><section>附录 · <a href="https://api-docs.deepseek.com/quick_start/pricing/">估算单价</a> · 来源：gap_pairs / gap_runs、repeat48、各场景冻结包与 events。统计程序 stats.py；公开表不含原始模型回包。</section></html>
+<p>已结束原跑 135、补跑 0，补跑 0 Token、0 请求、0.0 秒。累计 17,209,332 Token、1175 请求、5231.6 秒，公开价估算 0.702–1.405 美元。未完分支不计入以上快照。</p></section><section>附录 · <a href="https://api-docs.deepseek.com/quick_start/pricing/">估算单价</a> · 来源：gap_pairs / gap_runs、repeat48、各场景冻结包与 events。统计程序 stats.py；公开表不含原始模型回包。</section></html>
