@@ -1,3 +1,6 @@
+# 当前工程入口：[implementation_v1](implementation_v1/HANDOFF.md) · [统一接口](implementation_v1/INTERFACES.md)
+本轮仅离线。请各会话先按此对接，以下为历史。
+
 # 资源差距复核｜冻结23–26，替代21分组
 [可视化](gap.html) · [完整账本](23_gap.md) · [门槛](24_break_even.md) · [六组](25_factorial.md) · [独立审核](26_review.md)
 
