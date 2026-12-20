@@ -1,3 +1,7 @@
+# 当前：implementation_v1 · 离线工程版
+[报告](implementation_v1/REPORT.md) · [恢复](implementation_v1/CONTEXT.md) · [接口](implementation_v1/INTERFACES.md) · [交接](implementation_v1/HANDOFF.md)
+五个已见诊断案例、10个测试、54次模拟，0正式调用。冻结结果在 implementation_v1/results。18/54均未放行。以下为历史。
+
 # 资源差距复核｜冻结23–26，替代21分组
 [可视化](gap.html) · [完整账本](23_gap.md) · [门槛](24_break_even.md) · [六组](25_factorial.md) · [独立审核](26_review.md)
 
